@@ -3,763 +3,343 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#101018">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101126">
 <title>VINOD AVJS ROYAL SOCIAL</title>
 <style>
-:root{--bg:#101018;--panel:#1b1b28;--gold:#e9bd58;--muted:#aaaabd;--line:#333345}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--gold);color:#17130b;font-weight:bold}
-button:disabled{opacity:.5;cursor:not-allowed}
-input,textarea,select{width:100%;padding:13px;background:#11111d;color:white;border:1px solid var(--line);border-radius:10px;margin:6px 0}
-textarea{min-height:85px}
-header{height:65px;position:sticky;top:0;z-index:5;background:#171722;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 15px}
-.logo{font-size:17px;font-weight:900;color:var(--gold)}
-.logo small{display:block;color:#aaa;font-size:9px;letter-spacing:2px;margin-top:4px}
-.header-actions{display:flex;gap:8px}
-.header-actions button{background:#29293a;color:white;padding:9px}
-main{max-width:700px;margin:auto;padding:14px 12px 100px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:13px}
-h2{font-size:20px;margin:4px 0 15px}
-h3{font-size:16px;margin:8px 0 12px}
-p{line-height:1.5}
-.muted{color:var(--muted);font-size:13px}
-.gold{color:var(--gold)}
-.stat{font-size:25px;color:var(--gold);font-weight:bold}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hidden{display:none!important}
-.pill{font-size:10px;background:#343044;padding:5px 9px;border-radius:20px}
-.avatar{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:#44354b;border:2px solid var(--gold);font-size:20px;flex-shrink:0}
-.story-list{display:flex;gap:13px;overflow:auto;padding:8px 0}
-.story{text-align:center;min-width:62px;font-size:11px}
-.story .avatar{margin:auto auto 5px}
-.story-add{border:2px dashed var(--gold)}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#191925;border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:10;padding:8px 1px calc(8px + env(safe-area-inset-bottom))}
-.nav button{background:transparent;color:#aaa;padding:7px 3px;font-size:10px;flex:1}
-.nav button.active{color:var(--gold)}
-.nav span{display:block;font-size:19px;margin-bottom:3px}
-.post{padding:12px 0;border-bottom:1px solid var(--line)}
-.post:last-child{border:0}
-.post-image{width:100%;max-height:420px;object-fit:cover;border-radius:12px;margin:10px 0}
-.post-actions{display:flex;gap:8px;flex-wrap:wrap}
-.post-actions button{background:#303044;color:white;font-size:12px;padding:8px 11px}
-.post-actions button.liked{color:#ff6d86}
-.notice{background:#302a1b;color:#f2d28a;border-radius:9px;padding:11px;font-size:12px;line-height:1.5;margin:10px 0}
-.divider{border:0;border-top:1px solid var(--line);margin:15px 0}
-.full{width:100%}
-.danger{background:#9d3947;color:white}
-.secondary{background:#343448;color:white}
-.feed-user{display:flex;align-items:center;gap:9px}
-.feed-user small{display:block;color:#aaa;margin-top:4px}
-.empty{text-align:center;color:#aaa;padding:25px 10px}
-#toast{position:fixed;top:75px;left:12px;right:12px;z-index:30;text-align:center;pointer-events:none}
-#toast span{display:inline-block;background:#35354a;padding:12px 18px;border-radius:10px}
-label{font-size:12px;color:#bbb}
-.comment-list{font-size:13px;color:#ddd}
-.reel-box{background:#080810;border-radius:12px;padding:20px;text-align:center}
-.reel-box video{width:100%;max-height:400px}
-small{color:inherit}
+body{margin:0;background:#f1f2f7;color:#202137;font-family:Arial,sans-serif}
+header{background:#11132b;color:white;padding:17px;text-align:center}
+header h2{margin:0;color:#f5c75e}
+nav{display:flex;overflow:auto;background:#fff;position:sticky;top:0;z-index:2;border-bottom:1px solid #ddd}
+nav button{border:0;background:white;padding:14px 12px;white-space:nowrap;font-weight:bold}
+main{max-width:650px;margin:auto;padding:14px}
+.card{background:white;padding:17px;margin:12px 0;border-radius:14px;box-shadow:0 2px 10px #0000000c}
+input,textarea,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:9px;font-size:15px}
+button.action{background:#24244c;color:white;border:0;padding:12px 17px;border-radius:9px;margin:5px 3px;cursor:pointer}
+.gold{background:#d5a52c!important;color:#171717!important}
+.hidden{display:none}
+.muted{color:#777;font-size:13px}
+.post{white-space:pre-wrap;line-height:1.5}
+h3{margin-top:5px}
+.balance{font-size:32px;color:#bd8a16;font-weight:bold}
+#message{padding:10px;text-align:center;color:#166534}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">👑 VINOD AVJS ROYAL SOCIAL
-  <small>CONNECT • CREATE • EARN</small>
- </div>
- <div class="header-actions">
-  <button onclick="openPage('notifications')">🔔</button>
-  <button onclick="openPage('profile')">👤</button>
- </div>
+<h2>👑 VINOD AVJS ROYAL SOCIAL</h2>
+<p>Connect • Create • Grow</p>
 </header>
 
-<div id="toast"></div>
+<div id="message"></div>
 
-<main>
-
-<!-- LOGIN -->
-<section id="auth">
- <div class="card">
-  <h2 class="gold">Welcome to Royal Social 👑</h2>
-  <p class="muted">अपनी दुनिया बनाएं, लोगों से जुड़ें और योग्य गतिविधियों से कमाएँ।</p>
-  <div id="loginForm">
-   <h3>Login</h3>
-   <input id="loginEmail" type="email" placeholder="Email address">
-   <input id="loginPassword" type="password" placeholder="Password">
-   <button class="full" onclick="login()">LOGIN</button>
-   <p class="muted">नया अकाउंट है? <a href="#" class="gold" onclick="showRegister();return false">Register करें</a></p>
-  </div>
-  <div id="registerForm" class="hidden">
-   <h3>Create Account</h3>
-   <input id="regName" placeholder="Full Name">
-   <input id="regEmail" type="email" placeholder="Email">
-   <input id="regPassword" type="password" placeholder="Password (कम से कम 8 अक्षर)">
-   <input id="regReferral" placeholder="Referral Code (Optional)">
-   <button class="full" onclick="register()">CREATE ACCOUNT</button>
-   <p class="muted"><a href="#" class="gold" onclick="showLogin();return false">Back to Login</a></p>
-  </div>
-  <div class="notice">सुरक्षा के लिए पासवर्ड सुरक्षित सर्वर पर ही सत्यापित होगा।</div>
- </div>
+<section id="auth" class="card" style="max-width:500px;margin:20px auto">
+<h2>Welcome to Royal Social</h2>
+<div id="loginBox">
+<h3>Login</h3>
+<input id="loginEmail" type="email" placeholder="Email">
+<input id="loginPassword" type="password" placeholder="Password">
+<button class="action gold" onclick="login()">Login</button>
+<p>New user? <a href="#" onclick="showRegister()">Register</a></p>
+</div>
+<div id="registerBox" class="hidden">
+<h3>Create Account</h3>
+<input id="regName" placeholder="Your Name">
+<input id="regEmail" type="email" placeholder="Email">
+<input id="regPassword" type="password" placeholder="Password (8 characters minimum)">
+<input id="regReferral" placeholder="Referral Code (optional)">
+<button class="action gold" onclick="register()">Register Now</button>
+<p>Already registered? <a href="#" onclick="showLogin()">Login</a></p>
+</div>
 </section>
 
 <div id="application" class="hidden">
-
-<!-- HOME -->
-<section id="home" class="page">
- <div class="card row">
-  <div>
-   <div class="muted">नमस्ते, स्वागत है!</div>
-   <h2 id="homeName">Royal Creator</h2>
-   <span class="pill">ROYAL MEMBER</span>
-  </div>
-  <div class="avatar">👑</div>
- </div>
-
- <div class="card">
-  <div class="row">
-   <h3>Stories</h3><span class="muted">Your community</span>
-  </div>
-  <div class="story-list" id="stories">
-   <div class="story">
-    <div class="avatar story-add">＋</div>
-    Your Story
-   </div>
-  </div>
-  <button class="secondary" onclick="openPage('stories')">View Stories</button>
- </div>
-
- <div class="card">
-  <h3>✍️ Create Post</h3>
-  <textarea id="postContent" placeholder="आपके मन में क्या है?"></textarea>
-  <input id="postImage" type="url" placeholder="Image URL (optional)">
-  <button onclick="publishPost()">＋ SHARE POST</button>
- </div>
-
- <div class="card">
-  <div class="row">
-   <h3>🌍 Community Feed</h3>
-   <button class="secondary" onclick="loadFeed()">↻ Refresh</button>
-  </div>
-  <div id="feed"><div class="empty">Feed लोड हो रही है...</div></div>
- </div>
-</section>
-
-<!-- REELS -->
-<section id="reels" class="page hidden">
- <div class="card">
-  <h2>🎬 Royal Reels</h2>
-  <p class="muted">Short videos और creators की दुनिया।</p>
-  <input id="reelUrl" type="url" placeholder="Public video URL">
-  <button onclick="publishReel()">Publish Reel</button>
- </div>
- <div id="reelFeed" class="card">
-  <div class="empty">Reels लोड हो रही हैं...</div>
- </div>
-</section>
-
-<!-- EXPLORE -->
-<section id="explore" class="page hidden">
- <div class="card">
-  <h2>🔍 Explore</h2>
-  <input id="searchText" placeholder="Creators खोजें...">
-  <button onclick="searchUsers()">Search</button>
-  <div id="searchResults"></div>
- </div>
-</section>
-
-<!-- CHAT -->
-<section id="chat" class="page hidden">
- <div class="card">
-  <h2>💬 Messages</h2>
-  <input id="chatUser" placeholder="Recipient User ID">
-  <button onclick="loadMessages()">Open Conversation</button>
-  <div id="messages" class="empty">किसी यूजर को चुनें।</div>
-  <hr class="divider">
-  <textarea id="chatText" placeholder="अपना मैसेज लिखें..."></textarea>
-  <button onclick="sendMessage()">Send Message</button>
- </div>
-</section>
-
-<!-- EARNINGS -->
-<section id="earn" class="page hidden">
- <div class="card">
-  <h2>💰 Creator Dashboard</h2>
-  <div class="grid">
-   <div><div class="muted">Creator Earnings</div><div class="stat" id="creatorTotal">₹0</div></div>
-   <div><div class="muted">Available Wallet</div><div class="stat" id="creatorWallet">₹0</div></div>
-  </div>
-  <hr class="divider">
-  <h3>कमाई के स्रोत</h3>
-  <p>🎥 Eligible creator monetization</p>
-  <p>📢 Sponsored campaigns</p>
-  <p>⭐ Paid subscriptions</p>
-  <p>🎁 Verified live gifts</p>
-  <div class="notice">कमाई वास्तविक विज्ञापनदाता भुगतान, सत्यापित views और लागू eligibility पर निर्भर करेगी। नकली views, खुद के ad clicks या केवल likes पर पैसे नहीं मिलेंगे।</div>
-  <button onclick="loadWallet()">Refresh Earnings</button>
- </div>
- <div class="card">
-  <h3>📢 Brand Sponsorship</h3>
-  <input id="brandName" placeholder="Brand / Company name">
-  <textarea id="brandDetails" placeholder="Campaign details"></textarea>
-  <button onclick="submitCampaign()">Apply for Sponsorship</button>
- </div>
-</section>
-
-<!-- WALLET -->
-<section id="wallet" class="page hidden">
- <div class="card">
-  <h2>👛 Royal Wallet</h2>
-  <div class="stat" id="walletAmount">₹0</div>
-  <p class="muted">Available verified balance</p>
-  <hr class="divider">
-  <h3>Withdrawal</h3>
-  <p class="muted">Minimum withdrawal ₹100</p>
-  <input id="withdrawAmount" type="number" min="100" placeholder="Enter amount">
-  <select id="paymentMethod">
-   <option value="UPI">UPI</option>
-   <option value="BANK">Bank Transfer</option>
-  </select>
-  <input id="paymentDetails" placeholder="UPI ID / Bank account details">
-  <button class="full" onclick="requestWithdrawal()">REQUEST WITHDRAWAL</button>
-  <hr class="divider">
-  <h3>Transaction History</h3>
-  <div id="transactions" class="muted">No transactions available.</div>
- </div>
-</section>
-
-<!-- REFER -->
-<section id="refer" class="page hidden">
- <div class="card">
-  <h2>🎁 Refer & Earn</h2>
-  <p class="muted">दोस्तों को आमंत्रित करें।</p>
-  <div class="stat" id="referralCode">Loading...</div>
-  <button onclick="copyReferral()">COPY CODE</button>
-  <hr class="divider">
-  <h3>Successful Referrals</h3>
-  <div class="stat" id="referralCount">0</div>
-  <div class="notice">Reward तभी मिलेगा जब referral वास्तविक और नियमों के अनुसार verified होगा।</div>
-  <button class="secondary" onclick="loadReferrals()">Refresh</button>
- </div>
-</section>
-
-<!-- LIVE -->
-<section id="live" class="page hidden">
- <div class="card">
-  <h2>🔴 Live Streaming</h2>
-  <input id="liveTitle" placeholder="Live session title">
-  <button onclick="requestLive()">Request Live Session</button>
-  <div class="notice">वास्तविक live video के लिए streaming provider और backend configuration आवश्यक है।</div>
-  <hr class="divider">
-  <h3>🎁 Send Gift</h3>
-  <input id="giftCreator" placeholder="Creator ID">
-  <select id="giftType">
-   <option value="rose">🌹 Rose</option>
-   <option value="heart">❤️ Heart</option>
-   <option value="crown">👑 Crown</option>
-  </select>
-  <button onclick="sendGift()">Send Gift</button>
- </div>
-</section>
-
-<!-- PREMIUM -->
-<section id="premium" class="page hidden">
- <div class="card">
-  <h2>⭐ Royal Premium</h2>
-  <p>Exclusive content और creator membership.</p>
-  <input id="premiumCreator" placeholder="Creator ID">
-  <select id="premiumPlan">
-   <option value="monthly">Monthly</option>
-   <option value="yearly">Yearly</option>
-  </select>
-  <button onclick="buySubscription()">Continue to Subscription</button>
-  <div class="notice">Subscription का वास्तविक भुगतान gateway से verify होने के बाद ही सक्रिय होगा।</div>
- </div>
-</section>
-
-<!-- PROFILE -->
-<section id="profile" class="page hidden">
- <div class="card">
-  <div class="avatar">👑</div>
-  <h2 id="profileName">Royal Member</h2>
-  <p id="profileEmail" class="muted"></p>
-  <p id="profileId" class="muted"></p>
-  <hr class="divider">
-  <h3>Edit Profile</h3>
-  <input id="editName" placeholder="Your name">
-  <textarea id="editBio" placeholder="Your bio"></textarea>
-  <button onclick="updateProfile()">Save Profile</button>
-  <hr class="divider">
-  <button class="secondary" onclick="openPage('premium')">⭐ Premium Membership</button>
-  <button class="danger full" onclick="logout()">LOGOUT</button>
- </div>
-</section>
-
-<!-- NOTIFICATIONS -->
-<section id="notifications" class="page hidden">
- <div class="card">
-  <h2>🔔 Notifications</h2>
-  <div id="notificationList" class="muted">Notifications लोड हो रही हैं...</div>
- </div>
-</section>
-
-<!-- OWNER -->
-<section id="owner" class="page hidden">
- <div class="card">
-  <h2>👑 Owner Dashboard</h2>
-  <span class="pill">ADMIN ONLY</span>
-  <div class="grid">
-   <div><p class="muted">Total Revenue</p><div class="stat" id="totalRevenue">₹0</div></div>
-   <div><p class="muted">Total Users</p><div class="stat" id="totalUsers">0</div></div>
-   <div><p class="muted">Creator Payouts</p><div class="stat" id="totalPayouts">₹0</div></div>
-   <div><p class="muted">Pending Requests</p><div class="stat" id="pendingRequests">0</div></div>
-  </div>
-  <button onclick="loadOwner()">Refresh Report</button>
-  <div id="ownerReport" class="muted"></div>
-  <div class="notice">यहां केवल verified server revenue दिखेगा। Client-side numbers से वास्तविक revenue तय नहीं होगा।</div>
- </div>
-</section>
-
-</div>
-</main>
-
-<nav class="nav hidden" id="navigation">
- <button class="active" onclick="openPage('home',this)"><span>🏠</span>Home</button>
- <button onclick="openPage('reels',this)"><span>🎬</span>Reels</button>
- <button onclick="openPage('explore',this)"><span>🔍</span>Explore</button>
- <button onclick="openPage('chat',this)"><span>💬</span>Chat</button>
- <button onclick="openPage('wallet',this)"><span>👛</span>Wallet</button>
- <button onclick="openPage('profile',this)"><span>👤</span>Profile</button>
+<nav>
+<button onclick="page('feed')">🏠 Home</button>
+<button onclick="page('create')">➕ Post</button>
+<button onclick="page('wallet')">💰 Wallet</button>
+<button onclick="page('profile')">👤 Profile</button>
+<button onclick="logout()">Logout</button>
 </nav>
 
+<main>
+<section id="feed" class="section">
+<div class="card">
+<h3>Royal Social Feed</h3>
+<p class="muted">Latest posts from our community</p>
+<button class="action gold" onclick="loadFeed()">Refresh Feed</button>
+</div>
+<div id="posts"></div>
+</section>
+
+<section id="create" class="section hidden">
+<div class="card">
+<h3>Create a Post</h3>
+<textarea id="postContent" rows="5" maxlength="2000" placeholder="What's on your mind?"></textarea>
+<button class="action gold" onclick="createPost()">Publish Post</button>
+</div>
+</section>
+
+<section id="wallet" class="section hidden">
+<div class="card">
+<h3>My Royal Wallet</h3>
+<div class="balance">₹<span id="balance">0.00</span></div>
+<p class="muted">Available withdrawable balance</p>
+<button class="action" onclick="loadWallet()">Refresh Balance</button>
+</div>
+
+<div class="card">
+<h3>Withdraw Money</h3>
+<p>Minimum withdrawal: ₹100</p>
+<input type="number" id="withdrawAmount" min="100" placeholder="Amount ₹">
+<select id="withdrawMethod">
+<option value="UPI">UPI (PhonePe / Google Pay)</option>
+<option value="BANK">Bank Account</option>
+</select>
+<textarea id="paymentDetails" rows="3" placeholder="UPI ID or Bank details"></textarea>
+<button class="action gold" onclick="withdraw()">Submit Withdrawal</button>
+</div>
+
+<div class="card">
+<h3>Withdrawal History</h3>
+<div id="withdrawHistory"></div>
+</div>
+
+<div class="card">
+<h3>Transaction History</h3>
+<div id="transactions"></div>
+</div>
+</section>
+
+<section id="profile" class="section hidden">
+<div class="card">
+<h3>My Profile</h3>
+<div id="profileDetails">Loading...</div>
+</div>
+<div class="card">
+<h3>Refer & Earn</h3>
+<p>Share your referral code with friends.</p>
+<strong id="referralCode">Loading...</strong>
+<button class="action gold" onclick="copyReferral()">Copy Referral Code</button>
+<p class="muted">Referral rewards are credited only after qualifying activity is verified.</p>
+</div>
+<div class="card">
+<h3>Creator & Sponsored Earnings</h3>
+<p>Creator rewards, sponsorships and other eligible earnings are credited after verification.</p>
+</div>
+</section>
+</main>
+</div>
+
 <script>
-// =====================================
-// CONFIGURATION
-// =====================================
-// Render पर deployed वास्तविक backend URL डालें.
-const API_BASE = "https://vinu-js-backend.onrender.com";
+const API = "https://vinu-js-backend.onrender.com/api";
+let token = localStorage.getItem("royalSocialToken");
+let currentUser = null;
 
-let token = localStorage.getItem("royal_social_token") || "";
-let user = null;
+function message(text){
+  document.getElementById("message").textContent=text;
+  setTimeout(()=>document.getElementById("message").textContent="",4000);
+}
 
-function money(n){
- return "₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+async function api(path, options={}){
+  const response=await fetch(API+path,{
+    ...options,
+    headers:{
+      "Content-Type":"application/json",
+      ...(token?{Authorization:"Bearer "+token}:{}),
+      ...(options.headers||{})
+    }
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(data.error||"Request failed");
+  return data;
 }
-function toast(message){
- const el=document.getElementById("toast");
- el.innerHTML="";
- const s=document.createElement("span");
- s.textContent=message;
- el.appendChild(s);
- setTimeout(()=>el.innerHTML="",3500);
-}
+
 function showRegister(){
- document.getElementById("loginForm").classList.add("hidden");
- document.getElementById("registerForm").classList.remove("hidden");
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("registerBox").classList.remove("hidden");
 }
 function showLogin(){
- document.getElementById("registerForm").classList.add("hidden");
- document.getElementById("loginForm").classList.remove("hidden");
+  document.getElementById("registerBox").classList.add("hidden");
+  document.getElementById("loginBox").classList.remove("hidden");
 }
 
-async function api(path,method="GET",data=null){
- if(!API_BASE.startsWith("https://"))throw Error("HTTPS Backend URL सेट करें");
- const headers={};
- if(token)headers.Authorization="Bearer "+token;
- const options={method,headers};
- if(data!==null){
-  headers["Content-Type"]="application/json";
-  options.body=JSON.stringify(data);
- }
- const response=await fetch(API_BASE+path,options);
- let result={};
- try{result=await response.json()}catch(e){}
- if(!response.ok)throw Error(result.message||result.error||"Request failed: "+response.status);
- return result;
-}
-
-function startApp(){
- document.getElementById("auth").classList.add("hidden");
- document.getElementById("application").classList.remove("hidden");
- document.getElementById("navigation").classList.remove("hidden");
- openPage("home");
- loadProfile();
- loadFeed();
- loadWallet();
+async function register(){
+  try{
+    const data=await api("/register",{
+      method:"POST",
+      body:JSON.stringify({
+        name:document.getElementById("regName").value,
+        email:document.getElementById("regEmail").value,
+        password:document.getElementById("regPassword").value,
+        referralCode:document.getElementById("regReferral").value
+      })
+    });
+    saveSession(data);
+    message("Registration successful!");
+  }catch(e){message(e.message);}
 }
 
 async function login(){
- try{
-  const r=await api("/api/auth/login","POST",{
-   email:document.getElementById("loginEmail").value.trim(),
-   password:document.getElementById("loginPassword").value
-  });
-  authenticate(r);
- }catch(e){toast(e.message)}
+  try{
+    const data=await api("/login",{
+      method:"POST",
+      body:JSON.stringify({
+        email:document.getElementById("loginEmail").value,
+        password:document.getElementById("loginPassword").value
+      })
+    });
+    saveSession(data);
+    message("Login successful!");
+  }catch(e){message(e.message);}
 }
-async function register(){
- const name=document.getElementById("regName").value.trim();
- const email=document.getElementById("regEmail").value.trim();
- const password=document.getElementById("regPassword").value;
- if(!name||!email||password.length<8){toast("सही जानकारी और 8 अक्षर का पासवर्ड भरें");return}
- try{
-  const r=await api("/api/auth/register","POST",{
-   name,email,password,
-   referralCode:document.getElementById("regReferral").value.trim()
-  });
-  if(r.token){authenticate(r)}
-  else{toast(r.message||"Account created. Login करें");showLogin()}
- }catch(e){toast(e.message)}
+
+function saveSession(data){
+  token=data.token;
+  localStorage.setItem("royalSocialToken",token);
+  startApp();
 }
-function authenticate(r){
- const u=r.user||r.data?.user;
- if(!r.token){toast("Server token नहीं मिला");return}
- token=r.token;user=u||null;
- localStorage.setItem("royal_social_token",token);
- startApp();
- toast("Welcome to Royal Social!");
+
+async function startApp(){
+  try{
+    currentUser=await api("/me");
+    document.getElementById("auth").classList.add("hidden");
+    document.getElementById("application").classList.remove("hidden");
+    document.getElementById("profileDetails").innerHTML=
+      "<p><b>Name:</b> "+escapeHTML(currentUser.name)+"</p>"+
+      "<p><b>Email:</b> "+escapeHTML(currentUser.email)+"</p>"+
+      "<p><b>User ID:</b> "+currentUser.id+"</p>";
+    document.getElementById("referralCode").textContent=currentUser.referral_code;
+    await loadFeed();
+    await loadWallet();
+  }catch(e){
+    logout();
+  }
 }
+
 function logout(){
- token="";user=null;
- localStorage.removeItem("royal_social_token");
- document.getElementById("application").classList.add("hidden");
- document.getElementById("navigation").classList.add("hidden");
- document.getElementById("auth").classList.remove("hidden");
- showLogin();toast("Logged out");
-}
-function openPage(name,button){
- document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
- document.getElementById(name)?.classList.remove("hidden");
- document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
- if(button)button.classList.add("active");
- const actions={
-  home:loadFeed,reels:loadReels,wallet:loadWallet,
-  refer:loadReferrals,notifications:loadNotifications,
-  owner:loadOwner,profile:loadProfile
- };
- if(actions[name])actions[name]();
+  token=null;
+  currentUser=null;
+  localStorage.removeItem("royalSocialToken");
+  document.getElementById("application").classList.add("hidden");
+  document.getElementById("auth").classList.remove("hidden");
 }
 
-// PROFILE
-async function loadProfile(){
- try{
-  const r=await api("/api/auth/me");
-  user=r.user||r.data?.user||r;
-  document.getElementById("homeName").textContent=user.name||"Royal Creator";
-  document.getElementById("profileName").textContent=user.name||"Member";
-  document.getElementById("profileEmail").textContent=user.email||"";
-  document.getElementById("profileId").textContent="User ID: "+(user.id||user._id||"");
-  document.getElementById("editName").value=user.name||"";
-  document.getElementById("editBio").value=user.bio||"";
-  if(["admin","owner"].includes(user.role)){
-   if(!document.getElementById("ownerNav")){
-    const b=document.createElement("button");
-    b.id="ownerNav";b.innerHTML="<span>👑</span>Owner";
-    b.onclick=()=>openPage("owner");
-    document.getElementById("navigation").appendChild(b);
-   }
-  }
- }catch(e){toast("Profile: "+e.message)}
-}
-async function updateProfile(){
- try{
-  await api("/api/users/me","PATCH",{
-   name:document.getElementById("editName").value.trim(),
-   bio:document.getElementById("editBio").value.trim()
-  });
-  toast("Profile updated");loadProfile();
- }catch(e){toast(e.message)}
+function page(id){
+  document.querySelectorAll(".section").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  if(id==="feed")loadFeed();
+  if(id==="wallet")loadWallet();
 }
 
-// FEED
+async function createPost(){
+  const content=document.getElementById("postContent").value.trim();
+  if(!content)return message("Write something first");
+  try{
+    await api("/posts",{
+      method:"POST",
+      body:JSON.stringify({content})
+    });
+    document.getElementById("postContent").value="";
+    message("Post published!");
+    page("feed");
+  }catch(e){message(e.message);}
+}
+
 async function loadFeed(){
- const box=document.getElementById("feed");
- box.textContent="Loading...";
- try{
-  const r=await api("/api/posts");
-  const posts=r.posts||r.data?.posts||r.data||[];
-  box.innerHTML="";
-  if(!Array.isArray(posts)||!posts.length){
-   box.innerHTML='<div class="empty">अभी कोई पोस्ट नहीं है। पहली पोस्ट करें!</div>';return;
-  }
-  posts.forEach(p=>{
-   const item=document.createElement("div");
-   item.className="post";
-   const head=document.createElement("div");
-   head.className="feed-user";
-   const av=document.createElement("div");
-   av.className="avatar";av.textContent="👤";
-   const details=document.createElement("div");
-   const name=document.createElement("b");
-   name.textContent=p.user?.name||p.author?.name||p.username||"Royal Member";
-   const time=document.createElement("small");
-   time.textContent=p.createdAt?new Date(p.createdAt).toLocaleString():"";
-   details.append(name,time);head.append(av,details);item.append(head);
-   const content=document.createElement("p");
-   content.textContent=p.content||p.text||"";
-   item.append(content);
-   const imageUrl=p.imageUrl||p.image;
-   if(imageUrl){
-    const img=document.createElement("img");
-    img.className="post-image";img.src=imageUrl;img.alt="Post";img.loading="lazy";
-    item.append(img);
-   }
-   const actions=document.createElement("div");
-   actions.className="post-actions";
-   const like=document.createElement("button");
-   like.textContent="❤️ "+(p.likesCount||p.likes||0);
-   like.onclick=()=>likePost(p.id||p._id,like);
-   const comment=document.createElement("button");
-   comment.textContent="💬 Comment";
-   comment.onclick=()=>addComment(p.id||p._id);
-   const follow=document.createElement("button");
-   follow.textContent="＋ Follow";
-   follow.onclick=()=>followUser(p.user?.id||p.authorId);
-   actions.append(like,comment,follow);item.append(actions);
-   const comments=document.createElement("div");
-   comments.className="comment-list";
-   comments.id="comments-"+(p.id||p._id);
-   item.append(comments);
-   box.append(item);
-  });
- }catch(e){box.textContent="Feed उपलब्ध नहीं: "+e.message}
-}
-async function publishPost(){
- const content=document.getElementById("postContent").value.trim();
- const imageUrl=document.getElementById("postImage").value.trim();
- if(!content&&!imageUrl){toast("Post लिखें या Image URL डालें");return}
- try{
-  await api("/api/posts","POST",{content,imageUrl});
-  document.getElementById("postContent").value="";
-  document.getElementById("postImage").value="";
-  toast("Post published");loadFeed();
- }catch(e){toast(e.message)}
-}
-async function likePost(id,button){
- try{
-  await api("/api/posts/"+encodeURIComponent(id)+"/like","POST",{});
-  button.textContent="❤️ Liked";
- }catch(e){toast(e.message)}
-}
-async function addComment(id){
- const text=prompt("अपना comment लिखें:");
- if(!text?.trim())return;
- try{
-  await api("/api/posts/"+encodeURIComponent(id)+"/comments","POST",{text});
-  toast("Comment posted");loadFeed();
- }catch(e){toast(e.message)}
-}
-async function followUser(id){
- if(!id){toast("Creator ID नहीं मिली");return}
- try{
-  await api("/api/users/"+encodeURIComponent(id)+"/follow","POST",{});
-  toast("Follow request successful");
- }catch(e){toast(e.message)}
+  try{
+    const posts=await api("/posts");
+    const box=document.getElementById("posts");
+    box.innerHTML="";
+    if(!posts.length){
+      box.innerHTML='<div class="card">No posts yet. Create the first post!</div>';
+      return;
+    }
+    posts.forEach(p=>{
+      const item=document.createElement("div");
+      item.className="card";
+      const title=document.createElement("b");
+      title.textContent=p.name;
+      const content=document.createElement("p");
+      content.className="post";
+      content.textContent=p.content;
+      const info=document.createElement("p");
+      info.className="muted";
+      info.textContent=new Date(p.created_at).toLocaleString();
+      const like=document.createElement("button");
+      like.className="action";
+      like.textContent=(p.liked?"❤️":"🤍")+" "+p.likes+" Likes";
+      like.onclick=()=>likePost(p.id);
+      item.append(title,info,content,like);
+      box.appendChild(item);
+    });
+  }catch(e){message(e.message);}
 }
 
-// REELS
-async function publishReel(){
- const videoUrl=document.getElementById("reelUrl").value.trim();
- if(!videoUrl){toast("Video URL डालें");return}
- try{
-  await api("/api/reels","POST",{videoUrl});
-  toast("Reel submitted");loadReels();
- }catch(e){toast(e.message)}
-}
-async function loadReels(){
- const box=document.getElementById("reelFeed");
- try{
-  const r=await api("/api/reels");
-  const items=r.reels||r.data?.reels||[];
-  box.innerHTML="";
-  if(!items.length){box.textContent="अभी कोई Reel नहीं है";return}
-  items.forEach(item=>{
-   const v=document.createElement("video");
-   v.src=item.videoUrl;v.controls=true;v.playsInline=true;
-   v.style.width="100%";
-   box.append(v);
-   const p=document.createElement("p");
-   p.textContent=item.caption||"Royal Reel";
-   box.append(p);
-  });
- }catch(e){box.textContent="Reels: "+e.message}
+async function likePost(id){
+  try{
+    await api("/posts/"+id+"/like",{method:"POST"});
+    loadFeed();
+  }catch(e){message(e.message);}
 }
 
-// EXPLORE
-async function searchUsers(){
- const q=document.getElementById("searchText").value.trim();
- if(!q)return;
- const box=document.getElementById("searchResults");
- box.textContent="Searching...";
- try{
-  const r=await api("/api/users/search?q="+encodeURIComponent(q));
-  const users=r.users||r.data||[];
-  box.innerHTML="";
-  if(!users.length){box.textContent="कोई Creator नहीं मिला";return}
-  users.forEach(u=>{
-   const row=document.createElement("p");
-   row.textContent=(u.name||"Creator")+" · "+(u.username||u.id||"");
-   const b=document.createElement("button");
-   b.textContent="Follow";
-   b.onclick=()=>followUser(u.id||u._id);
-   row.append(b);box.append(row);
-  });
- }catch(e){box.textContent=e.message}
-}
-
-// CHAT
-async function loadMessages(){
- const id=document.getElementById("chatUser").value.trim();
- if(!id){toast("Recipient ID डालें");return}
- try{
-  const r=await api("/api/messages/"+encodeURIComponent(id));
-  const messages=r.messages||r.data||[];
-  const box=document.getElementById("messages");
-  box.innerHTML="";
-  messages.forEach(m=>{
-   const p=document.createElement("p");
-   p.textContent=(m.senderName||"User")+": "+m.text;
-   box.append(p);
-  });
- }catch(e){toast(e.message)}
-}
-async function sendMessage(){
- const to=document.getElementById("chatUser").value.trim();
- const text=document.getElementById("chatText").value.trim();
- if(!to||!text){toast("Recipient और message भरें");return}
- try{
-  await api("/api/messages","POST",{recipientId:to,text});
-  document.getElementById("chatText").value="";
-  toast("Message sent");loadMessages();
- }catch(e){toast(e.message)}
-}
-
-// WALLET
 async function loadWallet(){
- try{
-  const r=await api("/api/wallet");
-  const w=r.wallet||r.data?.wallet||r;
-  const balance=w.balance??w.availableBalance??0;
-  document.getElementById("walletAmount").textContent=money(balance);
-  document.getElementById("creatorWallet").textContent=money(balance);
-  document.getElementById("creatorTotal").textContent=money(w.creatorEarnings||0);
-  const tx=r.transactions||w.transactions||[];
-  const box=document.getElementById("transactions");
-  box.innerHTML="";
-  if(!tx.length){box.textContent="No transactions yet";return}
-  tx.forEach(t=>{
-   const p=document.createElement("p");
-   p.textContent=(t.type||"Transaction")+" • "+money(t.amount)+" • "+(t.status||"");
-   box.append(p);
-  });
- }catch(e){toast("Wallet: "+e.message)}
-}
-async function requestWithdrawal(){
- const amount=Number(document.getElementById("withdrawAmount").value);
- const details=document.getElementById("paymentDetails").value.trim();
- if(amount<100||!Number.isFinite(amount)){toast("Minimum withdrawal ₹100 है");return}
- if(!details){toast("Payment details भरें");return}
- try{
-  const r=await api("/api/wallet/withdraw","POST",{
-   amount,method:document.getElementById("paymentMethod").value,details
-  });
-  toast(r.message||"Withdrawal request submitted");loadWallet();
- }catch(e){toast(e.message)}
+  try{
+    const data=await api("/wallet");
+    document.getElementById("balance").textContent=
+      Number(data.balance).toFixed(2);
+    document.getElementById("transactions").innerHTML="";
+    data.transactions.forEach(t=>{
+      const div=document.createElement("p");
+      div.textContent=t.type+" | ₹"+t.amount+" | "+t.description;
+      document.getElementById("transactions").appendChild(div);
+    });
+    const history=await api("/withdrawals");
+    const box=document.getElementById("withdrawHistory");
+    box.innerHTML="";
+    history.forEach(w=>{
+      const div=document.createElement("p");
+      div.textContent="₹"+w.amount+" | "+w.method+" | "+w.status;
+      box.appendChild(div);
+    });
+    if(!history.length)box.textContent="No withdrawal requests yet.";
+  }catch(e){message(e.message);}
 }
 
-// REFERRALS
-async function loadReferrals(){
- try{
-  const r=await api("/api/referrals");
-  const d=r.referrals||r.data||r;
-  document.getElementById("referralCode").textContent=d.code||d.referralCode||"Unavailable";
-  document.getElementById("referralCount").textContent=d.count??d.totalReferrals??0;
- }catch(e){toast("Referral: "+e.message)}
+async function withdraw(){
+  const amount=Number(document.getElementById("withdrawAmount").value);
+  const method=document.getElementById("withdrawMethod").value;
+  const paymentDetails=document.getElementById("paymentDetails").value.trim();
+  if(!Number.isFinite(amount)||amount<100)
+    return message("Minimum withdrawal is ₹100");
+  if(!paymentDetails)return message("Enter payment details");
+
+  try{
+    await api("/withdrawals",{
+      method:"POST",
+      body:JSON.stringify({amount,method,paymentDetails})
+    });
+    message("Withdrawal request submitted!");
+    document.getElementById("withdrawAmount").value="";
+    document.getElementById("paymentDetails").value="";
+    loadWallet();
+  }catch(e){message(e.message);}
 }
+
 function copyReferral(){
- const code=document.getElementById("referralCode").textContent;
- if(!code||code==="Loading..."||code==="Unavailable"){toast("Referral code उपलब्ध नहीं");return}
- if(navigator.clipboard?.writeText){
-  navigator.clipboard.writeText(code).then(()=>toast("Copied")).catch(()=>toast("Copy failed"));
- }else{toast("Code: "+code)}
+  navigator.clipboard.writeText(currentUser.referral_code)
+    .then(()=>message("Referral code copied"))
+    .catch(()=>message("Copy not supported"));
 }
 
-// SPONSORED CAMPAIGNS
-async function submitCampaign(){
- try{
-  const r=await api("/api/campaigns","POST",{
-   name:document.getElementById("brandName").value.trim(),
-   details:document.getElementById("brandDetails").value.trim()
-  });
-  toast(r.message||"Campaign application submitted");
- }catch(e){toast(e.message)}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
 }
 
-// LIVE AND GIFTS
-async function requestLive(){
- try{
-  const r=await api("/api/live","POST",{
-   title:document.getElementById("liveTitle").value.trim()
-  });
-  toast(r.message||"Live request submitted");
- }catch(e){toast(e.message)}
-}
-async function sendGift(){
- try{
-  const r=await api("/api/gifts","POST",{
-   creatorId:document.getElementById("giftCreator").value.trim(),
-   gift:document.getElementById("giftType").value
-  });
-  toast(r.message||"Gift request submitted");
- }catch(e){toast(e.message)}
-}
-
-// PREMIUM
-async function buySubscription(){
- try{
-  const r=await api("/api/subscriptions/checkout","POST",{
-   creatorId:document.getElementById("premiumCreator").value.trim(),
-   plan:document.getElementById("premiumPlan").value
-  });
-  if(r.checkoutUrl)location.href=r.checkoutUrl;
-  else toast(r.message||"Subscription request submitted");
- }catch(e){toast(e.message)}
-}
-
-// NOTIFICATIONS
-async function loadNotifications(){
- try{
-  const r=await api("/api/notifications");
-  const list=r.notifications||r.data||[];
-  const box=document.getElementById("notificationList");
-  box.innerHTML="";
-  if(!list.length){box.textContent="कोई नई notification नहीं";return}
-  list.forEach(n=>{
-   const p=document.createElement("p");
-   p.textContent=n.message||n.title||"Notification";
-   box.append(p);
-  });
- }catch(e){document.getElementById("notificationList").textContent=e.message}
-}
-
-// ADMIN
-async function loadOwner(){
- try{
-  const r=await api("/api/admin/revenue");
-  const d=r.data||r;
-  document.getElementById("totalRevenue").textContent=money(d.totalRevenue);
-  document.getElementById("totalUsers").textContent=d.totalUsers||0;
-  document.getElementById("totalPayouts").textContent=money(d.creatorPayouts);
-  document.getElementById("pendingRequests").textContent=d.pendingWithdrawals||0;
-  document.getElementById("ownerReport").textContent="Verified revenue report loaded.";
- }catch(e){
-  document.getElementById("ownerReport").textContent="Admin access आवश्यक है: "+e.message;
- }
-}
-
-// RESTORE SESSION
 if(token)startApp();
 </script>
 </body>
