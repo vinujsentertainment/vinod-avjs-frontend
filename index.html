@@ -3,417 +3,620 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100b20">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#120d24">
 <title>VINOD AVJS ROYAL SOCIAL</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100b20;color:#fff;font-family:Arial,sans-serif}
-header{background:#211638;padding:17px;text-align:center;border-bottom:1px solid #61468b}
-header h2{margin:0;color:#f5ce70}
-header small{color:#c8b5e6}
-main{max-width:650px;margin:auto;padding:15px;padding-bottom:85px}
-.card{background:#211a32;border:1px solid #49365f;border-radius:14px;padding:16px;margin:13px 0}
-h3{color:#f5ce70;margin-top:0}
-input,textarea,select{width:100%;padding:13px;margin:7px 0;background:#130f20;color:white;border:1px solid #665080;border-radius:9px}
-button{background:#e9bc5d;color:#20152a;padding:12px 16px;border:0;border-radius:9px;font-weight:bold;margin:5px 2px;cursor:pointer}
-button.secondary{background:#49365f;color:white}
-button.danger{background:#a83248;color:white}
-nav{position:fixed;bottom:0;left:0;right:0;background:#211638;display:flex;justify-content:space-around;padding:9px 2px;border-top:1px solid #61468b;z-index:5}
-nav button{font-size:11px;padding:10px 7px;margin:0}
+body{
+ margin:0;background:#100d1c;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#1c1530;padding:17px;
+ display:flex;justify-content:space-between;
+ align-items:center;position:sticky;top:0;z-index:10;
+ border-bottom:1px solid #382b51;
+}
+.logo{font-size:19px;font-weight:bold;color:#e5bb70}
+button{
+ border:0;border-radius:9px;padding:12px;
+ background:#d7a84e;color:#160e20;
+ font-weight:bold;cursor:pointer;
+}
+input,textarea,select{
+ width:100%;padding:13px;margin:7px 0;
+ border:1px solid #514269;border-radius:9px;
+ background:#211a32;color:white;outline:none;
+}
+textarea{min-height:80px}
+.container{max-width:750px;margin:auto;padding:14px}
+.card{
+ background:#1c172a;border:1px solid #352947;
+ border-radius:14px;padding:16px;margin-bottom:14px;
+}
+h2{color:#e6bd78;font-size:20px}
+h3{font-size:16px}
+.small{color:#b8accb;font-size:13px}
 .hidden{display:none!important}
-.muted{color:#b9a9cc;font-size:13px}
-.post{white-space:pre-wrap;overflow-wrap:anywhere}
-.amount{font-size:32px;color:#f5ce70;font-weight:bold}
-.status{color:#8fe0a6}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ display:flex;justify-content:space-around;
+ background:#1c1530;padding:10px 3px;
+ border-top:1px solid #443354;z-index:20;
+}
+nav button{
+ background:transparent;color:white;
+ font-size:12px;padding:9px 5px;
+}
+nav button.active{color:#e7b958}
+main{padding-bottom:85px}
+.post-img{
+ width:100%;max-height:450px;object-fit:contain;
+ border-radius:10px;margin-top:10px;background:#100d1c;
+}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{padding:9px 13px}
+.primary{width:100%;margin-top:10px}
+hr{border:0;border-top:1px solid #40344e;margin:15px 0}
+.stat{font-size:23px;font-weight:bold;color:#e5b95e}
+.message{padding:10px;border-radius:8px;margin:8px 0}
+.error{background:#59252b}
+.success{background:#214b36}
 </style>
 </head>
+
 <body>
+
 <header>
-<h2>👑 VINOD AVJS</h2>
-<small>ROYAL SOCIAL • CONNECT & EARN</small>
+ <div class="logo">👑 VINOD AVJS ROYAL SOCIAL</div>
+ <button onclick="logout()" id="logoutBtn" class="hidden">Logout</button>
 </header>
 
-<main>
+<main class="container">
+
+<!-- AUTH -->
 <section id="auth">
-<div class="card">
-<h3>Welcome to Royal Social</h3>
-<div id="registerBox">
-<h3>Create Account</h3>
-<input id="regName" placeholder="Your full name">
-<input id="regEmail" type="email" placeholder="Email address">
-<input id="regPass" type="password" placeholder="Password (minimum 8 characters)">
-<input id="regReferral" placeholder="Referral code (optional)">
-<button onclick="register()">Create Account</button>
-</div>
-<hr>
-<div id="loginBox">
-<h3>Login</h3>
-<input id="loginEmail" type="email" placeholder="Email address">
-<input id="loginPass" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-</div>
-<p id="authMsg" class="muted"></p>
-</div>
+ <div class="card">
+  <h2>👑 Welcome to Royal Social</h2>
+  <p class="small">Connect • Create • Earn</p>
+
+  <div id="loginBox">
+   <h3>Login</h3>
+   <input id="loginEmail" type="email" placeholder="Email address">
+   <input id="loginPassword" type="password" placeholder="Password">
+   <button class="primary" onclick="login()">Login</button>
+   <p class="small">New user?
+    <a href="#" onclick="showRegister();return false;">Create account</a>
+   </p>
+  </div>
+
+  <div id="registerBox" class="hidden">
+   <h3>Create Account</h3>
+   <input id="regName" placeholder="Full name">
+   <input id="regEmail" type="email" placeholder="Email address">
+   <input id="regPassword" type="password" placeholder="Password (8 characters minimum)">
+   <input id="regReferral" placeholder="Referral code (optional)">
+   <button class="primary" onclick="register()">Register Now</button>
+   <p class="small">Already registered?
+    <a href="#" onclick="showLogin();return false;">Login</a>
+   </p>
+  </div>
+  <div id="authMessage"></div>
+ </div>
 </section>
 
+<!-- APP -->
 <section id="app" class="hidden">
-<div class="card">
-<h3 id="welcome">Welcome</h3>
-<p class="muted">Your Royal Social account</p>
+
+<!-- HOME -->
+<div id="homePage" class="page">
+ <div class="card">
+  <h2>Welcome to Royal Social 👑</h2>
+  <p class="small">Share your moments with the world.</p>
+ </div>
+
+ <div class="card">
+  <h3>✨ Create a Post</h3>
+  <textarea id="postCaption" placeholder="What's on your mind?"></textarea>
+  <input id="postMedia" placeholder="Image/Video URL (optional)">
+  <select id="postType">
+   <option value="image">Image</option>
+   <option value="video">Video</option>
+  </select>
+  <button class="primary" onclick="createPost()">Publish Post</button>
+ </div>
+
+ <h2>🌍 Social Feed</h2>
+ <div id="feed"><p class="small">Loading posts...</p></div>
 </div>
 
-<section id="home">
-<div class="card">
-<h3>Royal Feed</h3>
-<textarea id="postContent" maxlength="3000" placeholder="Share your thoughts..."></textarea>
-<button onclick="createPost()">Publish Post</button>
-<div id="feed"></div>
+<!-- PROFILE -->
+<div id="profilePage" class="page hidden">
+ <div class="card">
+  <h2>👤 My Profile</h2>
+  <div id="profileInfo"></div>
+  <hr>
+  <button onclick="loadProfile()">Refresh Profile</button>
+ </div>
 </div>
-</section>
 
-<section id="wallet" class="hidden">
-<div class="card">
-<h3>My Wallet</h3>
-<div class="amount" id="balance">₹0.00</div>
-<p class="muted">Available balance</p>
-<button onclick="loadWallet()">Refresh Balance</button>
-</div>
-<div class="card">
-<h3>Request Withdrawal</h3>
-<p class="muted">Minimum withdrawal ₹100</p>
-<select id="method">
-<option value="upi">UPI - PhonePe / Google Pay</option>
-<option value="bank">Bank Account</option>
-</select>
-<input id="withdrawAmount" type="number" min="100" placeholder="Amount in ₹">
-<textarea id="paymentDetails" placeholder="Enter your UPI ID or bank details"></textarea>
-<button onclick="withdraw()">Submit Request</button>
-<p id="withdrawMsg" class="muted"></p>
-</div>
-<div class="card">
-<h3>Transaction History</h3>
-<div id="history" class="muted">Loading...</div>
-</div>
-<div class="card">
-<h3>Withdrawal History</h3>
-<div id="withdrawHistory" class="muted"></div>
-</div>
-</section>
+<!-- WALLET -->
+<div id="walletPage" class="page hidden">
+ <div class="card">
+  <h2>💰 My Wallet</h2>
+  <p class="small">Available Balance</p>
+  <div class="stat" id="balance">₹0.00</div>
+  <button class="primary" onclick="loadWallet()">Refresh Wallet</button>
+ </div>
 
-<section id="refer" class="hidden">
-<div class="card">
-<h3>Refer & Earn</h3>
-<p>Share your referral code with friends.</p>
-<div class="amount" id="refCode">---</div>
-<button onclick="copyReferral()">Copy Referral Code</button>
-<p class="muted">Referral rewards are credited only after verification and approval. No automatic reward is promised.</p>
-</div>
-</section>
+ <div class="card">
+  <h3>💳 Withdrawal Request</h3>
+  <p class="small">Minimum withdrawal ₹100</p>
+  <input id="withdrawAmount" type="number" min="100" placeholder="Amount in ₹">
+  <select id="withdrawMethod" onchange="changePaymentFields()">
+   <option value="upi">UPI (PhonePe / Google Pay)</option>
+   <option value="bank">Bank Account</option>
+  </select>
 
-<section id="profile" class="hidden">
-<div class="card">
-<h3>My Profile</h3>
-<div id="profileInfo"></div>
-<h3>Payment Details</h3>
-<input id="upiSave" placeholder="UPI ID (optional)">
-<textarea id="bankSave" placeholder="Bank details (optional)"></textarea>
-<button onclick="savePayment()">Save Payment Details</button>
-<button class="secondary" onclick="logout()">Logout</button>
-</div>
-</section>
+  <div id="upiFields">
+   <input id="upiId" placeholder="UPI ID">
+  </div>
 
-<section id="admin" class="hidden">
-<div class="card">
-<h3>Owner Dashboard</h3>
-<div id="adminSummary">Loading...</div>
-<button onclick="loadAdmin()">Refresh Dashboard</button>
+  <div id="bankFields" class="hidden">
+   <input id="bankName" placeholder="Account holder name">
+   <input id="accountNumber" placeholder="Bank account number">
+   <input id="ifsc" placeholder="IFSC code">
+  </div>
+
+  <button class="primary" onclick="withdraw()">Submit Withdrawal</button>
+  <div id="withdrawMessage"></div>
+ </div>
+
+ <div class="card">
+  <h3>Transaction History</h3>
+  <div id="transactions"></div>
+ </div>
+
+ <div class="card">
+  <h3>Withdrawal History</h3>
+  <div id="withdrawHistory"></div>
+ </div>
 </div>
-<div class="card">
-<h3>Withdrawal Requests</h3>
-<div id="adminWithdrawals"></div>
+
+<!-- REFERRAL -->
+<div id="referPage" class="page hidden">
+ <div class="card">
+  <h2>🎁 Refer & Earn</h2>
+  <p>Invite friends using your referral code.</p>
+  <div class="stat" id="refCode">Loading...</div>
+  <button onclick="copyReferral()">Copy Referral Code</button>
+  <hr>
+  <p>Total Referrals: <b id="refCount">0</b></p>
+  <p class="small">Referral rewards are credited only after a verified reward program is configured.</p>
+ </div>
 </div>
-<div class="card">
-<h3>Credit Verified Earnings</h3>
-<p class="muted">Use only for verified revenue or approved creator rewards.</p>
-<input id="creditUser" type="number" placeholder="User ID">
-<input id="creditAmount" type="number" placeholder="Amount ₹">
-<input id="creditDescription" placeholder="Reason / earning source">
-<input id="creditReference" placeholder="Unique transaction reference">
-<button onclick="creditUser()">Credit Verified Earning</button>
-<p id="creditMsg" class="muted"></p>
+
+<!-- ADMIN -->
+<div id="adminPage" class="page hidden">
+ <div class="card">
+  <h2>👑 Owner Dashboard</h2>
+  <div id="adminStats">Loading...</div>
+  <button class="primary" onclick="loadAdmin()">Refresh Dashboard</button>
+ </div>
 </div>
-</section>
+
+<div id="globalMessage"></div>
+
 </section>
 </main>
 
 <nav id="navigation" class="hidden">
-<button onclick="showTab('home')">🏠<br>Home</button>
-<button onclick="showTab('wallet')">💰<br>Wallet</button>
-<button onclick="showTab('refer')">🎁<br>Refer</button>
-<button onclick="showTab('profile')">👤<br>Profile</button>
-<button id="adminNav" class="hidden" onclick="showTab('admin')">👑<br>Admin</button>
+ <button class="active" onclick="openPage('homePage',this)">🏠<br>Home</button>
+ <button onclick="openPage('profilePage',this)">👤<br>Profile</button>
+ <button onclick="openPage('walletPage',this)">💰<br>Wallet</button>
+ <button onclick="openPage('referPage',this)">🎁<br>Refer</button>
+ <button id="adminNav" class="hidden" onclick="openPage('adminPage',this)">👑<br>Admin</button>
 </nav>
 
 <script>
 const API = "https://vinod-avjs-backend.onrender.com";
+
 let token = localStorage.getItem("royal_token") || "";
-let currentUser = null;
+let currentUser = JSON.parse(localStorage.getItem("royal_user") || "null");
 
-async function api(path, method="GET", data=null) {
-  const options = {
-    method,
-    headers: {"Content-Type":"application/json"}
-  };
-  if(token) options.headers.Authorization = "Bearer " + token;
-  if(data) options.body = JSON.stringify(data);
+const $ = id => document.getElementById(id);
 
-  const response = await fetch(API + path, options);
-  const result = await response.json().catch(()=>({error:"Server response error"}));
-  if(!response.ok) throw new Error(result.error || "Request failed");
-  return result;
+function esc(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
-function message(id, text) {
-  document.getElementById(id).textContent = text;
+function message(id,text,ok=false){
+ $(id).innerHTML =
+ `<div class="message ${ok?'success':'error'}">${esc(text)}</div>`;
 }
 
-async function register() {
-  try {
-    const result = await api("/api/register","POST",{
-      name:document.getElementById("regName").value,
-      email:document.getElementById("regEmail").value,
-      password:document.getElementById("regPass").value,
-      referralCode:document.getElementById("regReferral").value
-    });
-    token = result.token;
-    localStorage.setItem("royal_token",token);
-    await startApp();
-  } catch(e) {
-    message("authMsg",e.message);
+async function api(path,options={}){
+ const response = await fetch(API+path,{
+  ...options,
+  headers:{
+   "Content-Type":"application/json",
+   ...(token?{Authorization:"Bearer "+token}:{}),
+   ...(options.headers||{})
   }
+ });
+
+ const data=await response.json().catch(()=>({message:"Invalid server response"}));
+
+ if(!response.ok) throw new Error(data.message || "Request failed");
+
+ return data;
 }
 
-async function login() {
-  try {
-    const result = await api("/api/login","POST",{
-      email:document.getElementById("loginEmail").value,
-      password:document.getElementById("loginPass").value
-    });
-    token = result.token;
-    localStorage.setItem("royal_token",token);
-    await startApp();
-  } catch(e) {
-    message("authMsg",e.message);
-  }
+function showRegister(){
+ $("loginBox").classList.add("hidden");
+ $("registerBox").classList.remove("hidden");
+ $("authMessage").innerHTML="";
 }
 
-async function startApp() {
-  try {
-    currentUser = await api("/api/me");
-    document.getElementById("auth").classList.add("hidden");
-    document.getElementById("app").classList.remove("hidden");
-    document.getElementById("navigation").classList.remove("hidden");
-    document.getElementById("welcome").textContent = "Welcome, " + currentUser.name;
-    document.getElementById("refCode").textContent = currentUser.referral_code;
-    document.getElementById("profileInfo").textContent =
-      currentUser.name + " | " + currentUser.email + " | ID: " + currentUser.id;
-    document.getElementById("upiSave").value = currentUser.upi_id || "";
-    document.getElementById("adminNav").classList.toggle("hidden",currentUser.role !== "admin");
-    await loadFeed();
-    await loadWallet();
-  } catch(e) {
-    logout();
-    message("authMsg",e.message);
-  }
+function showLogin(){
+ $("registerBox").classList.add("hidden");
+ $("loginBox").classList.remove("hidden");
+ $("authMessage").innerHTML="";
 }
 
-function logout() {
-  token = "";
-  currentUser = null;
-  localStorage.removeItem("royal_token");
-  document.getElementById("auth").classList.remove("hidden");
-  document.getElementById("app").classList.add("hidden");
-  document.getElementById("navigation").classList.add("hidden");
-  document.getElementById("admin").classList.add("hidden");
-}
-
-function showTab(name) {
-  ["home","wallet","refer","profile","admin"].forEach(id=>{
-    document.getElementById(id).classList.toggle("hidden",id!==name);
+async function register(){
+ try{
+  const data=await api("/api/auth/register",{
+   method:"POST",
+   body:JSON.stringify({
+    name:$("regName").value.trim(),
+    email:$("regEmail").value.trim(),
+    password:$("regPassword").value,
+    referralCode:$("regReferral").value.trim()
+   })
   });
-  if(name==="wallet") loadWallet();
-  if(name==="admin") loadAdmin();
+
+  saveSession(data);
+  message("authMessage","Registration successful!",true);
+  startApp();
+ }catch(e){
+  message("authMessage",e.message);
+ }
 }
 
-async function loadFeed() {
-  try {
-    const posts = await api("/api/posts");
-    const feed = document.getElementById("feed");
-    feed.innerHTML = "";
-    if(!posts.length) {
-      feed.textContent = "No posts yet. Be the first to publish!";
-      return;
-    }
-    posts.forEach(p=>{
-      const card = document.createElement("div");
-      card.className = "card";
-      const author = document.createElement("strong");
-      author.textContent = p.name;
-      const content = document.createElement("p");
-      content.className = "post";
-      content.textContent = p.content;
-      const date = document.createElement("small");
-      date.className = "muted";
-      date.textContent = new Date(p.created_at).toLocaleString();
-      card.append(author,content,date);
-      feed.appendChild(card);
+async function login(){
+ try{
+  const data=await api("/api/auth/login",{
+   method:"POST",
+   body:JSON.stringify({
+    email:$("loginEmail").value.trim(),
+    password:$("loginPassword").value
+   })
+  });
+
+  saveSession(data);
+  startApp();
+ }catch(e){
+  message("authMessage",e.message);
+ }
+}
+
+function saveSession(data){
+ token=data.token;
+ currentUser=data.user;
+ localStorage.setItem("royal_token",token);
+ localStorage.setItem("royal_user",JSON.stringify(currentUser));
+}
+
+function logout(){
+ token="";
+ currentUser=null;
+ localStorage.removeItem("royal_token");
+ localStorage.removeItem("royal_user");
+ location.reload();
+}
+
+async function startApp(){
+ $("auth").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ $("navigation").classList.remove("hidden");
+ $("logoutBtn").classList.remove("hidden");
+
+ if(currentUser?.role==="admin"){
+  $("adminNav").classList.remove("hidden");
+ }
+
+ openPage("homePage",document.querySelector("nav button"));
+ loadFeed();
+ loadProfile();
+ loadWallet();
+ loadReferral();
+}
+
+function openPage(page,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ $(page).classList.remove("hidden");
+
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+
+ if(page==="homePage")loadFeed();
+ if(page==="profilePage")loadProfile();
+ if(page==="walletPage")loadWallet();
+ if(page==="referPage")loadReferral();
+ if(page==="adminPage")loadAdmin();
+}
+
+// CREATE POST
+
+async function createPost(){
+ try{
+  await api("/api/posts",{
+   method:"POST",
+   body:JSON.stringify({
+    caption:$("postCaption").value,
+    mediaUrl:$("postMedia").value.trim(),
+    mediaType:$("postType").value
+   })
+  });
+
+  $("postCaption").value="";
+  $("postMedia").value="";
+  message("globalMessage","Post published successfully!",true);
+  loadFeed();
+ }catch(e){
+  message("globalMessage",e.message);
+ }
+}
+
+// FEED
+
+async function loadFeed(){
+ try{
+  const data=await api("/api/posts");
+  $("feed").innerHTML="";
+
+  if(!data.posts.length){
+   $("feed").innerHTML='<div class="card">No posts yet. Create the first post!</div>';
+   return;
+  }
+
+  data.posts.forEach(p=>{
+   const media=p.media_url?
+    (p.media_type==="video"
+     ?`<video class="post-img" controls src="${esc(p.media_url)}"></video>`
+     :`<img class="post-img" src="${esc(p.media_url)}" alt="Post image" onerror="this.style.display='none'">`)
+    :"";
+
+   const card=document.createElement("div");
+   card.className="card";
+
+   card.innerHTML=`
+    <h3>${esc(p.name)}</h3>
+    <p>${esc(p.caption)}</p>
+    ${media}
+    <p class="small">❤️ ${esc(p.likes)} Likes · 💬 ${esc(p.comments)} Comments</p>
+    <div class="actions">
+     <button data-like="${p.id}">❤️ Like</button>
+     <button data-comment="${p.id}">💬 Comment</button>
+     <button data-profile="${p.user_id}">👤 Profile</button>
+    </div>
+    <div id="comments-${p.id}"></div>
+   `;
+
+   card.querySelector("[data-like]").onclick=()=>likePost(p.id);
+   card.querySelector("[data-comment]").onclick=()=>addComment(p.id);
+   card.querySelector("[data-profile]").onclick=()=>viewProfile(p.user_id);
+
+   $("feed").appendChild(card);
+  });
+ }catch(e){
+  $("feed").innerHTML=`<div class="card">${esc(e.message)}</div>`;
+ }
+}
+
+async function likePost(id){
+ try{
+  const result=await api(`/api/posts/${id}/like`,{method:"POST",body:"{}"});
+  showToast(result.liked?"Liked!":"Like removed");
+  loadFeed();
+ }catch(e){showToast(e.message)}
+}
+
+async function addComment(id){
+ const comment=prompt("Write your comment:");
+ if(!comment)return;
+
+ try{
+  await api(`/api/posts/${id}/comments`,{
+   method:"POST",
+   body:JSON.stringify({comment})
+  });
+  showToast("Comment added");
+  loadFeed();
+ }catch(e){showToast(e.message)}
+}
+
+// PROFILE
+
+async function loadProfile(){
+ if(!currentUser)return;
+ try{
+  const data=await api("/api/auth/me");
+  currentUser=data.user;
+  localStorage.setItem("royal_user",JSON.stringify(currentUser));
+
+  $("profileInfo").innerHTML=`
+   <h3>${esc(data.user.name)}</h3>
+   <p>${esc(data.user.email)}</p>
+   <p class="small">User ID: ${esc(data.user.id)}</p>
+   <p class="small">Referral Code: ${esc(data.user.referral_code)}</p>
+   <p class="small">Role: ${esc(data.user.role)}</p>
+  `;
+ }catch(e){
+  $("profileInfo").textContent=e.message;
+ }
+}
+
+async function viewProfile(id){
+ try{
+  const data=await api("/api/users/"+id);
+  const p=data.profile;
+
+  alert(
+   "Name: "+p.name+
+   "\nPosts: "+p.posts+
+   "\nFollowers: "+p.followers+
+   "\nFollowing: "+p.following
+  );
+
+  if(Number(id)!==Number(currentUser.id)){
+   if(confirm("Follow this user?")){
+    const result=await api(`/api/users/${id}/follow`,{
+     method:"POST",body:"{}"
     });
-  } catch(e) {
-    message("feed",e.message);
+    showToast(result.following?"Following":"Unfollowed");
+   }
   }
+ }catch(e){showToast(e.message)}
 }
 
-async function createPost() {
-  try {
-    const content = document.getElementById("postContent").value;
-    await api("/api/posts","POST",{content});
-    document.getElementById("postContent").value = "";
-    await loadFeed();
-  } catch(e) {
-    alert(e.message);
-  }
+// WALLET
+
+async function loadWallet(){
+ try{
+  const data=await api("/api/wallet");
+  $("balance").textContent="₹"+Number(data.balance).toFixed(2);
+
+  $("transactions").innerHTML=data.transactions.length?
+   data.transactions.map(t=>`
+    <div class="card">
+     <b>${esc(t.type)}</b>
+     <p>₹${esc(t.amount)} · ${esc(t.status)}</p>
+     <p class="small">${esc(t.description||"")}</p>
+    </div>
+   `).join(""):"No transactions yet.";
+
+  const history=await api("/api/withdrawals");
+  $("withdrawHistory").innerHTML=history.withdrawals.length?
+   history.withdrawals.map(w=>`
+    <p>₹${esc(w.amount)} · ${esc(w.method)} · ${esc(w.status)}</p>
+   `).join(""):"No withdrawal requests yet.";
+
+ }catch(e){
+  $("balance").textContent="Unavailable";
+  $("transactions").textContent=e.message;
+ }
 }
 
-async function loadWallet() {
-  try {
-    const result = await api("/api/wallet");
-    document.getElementById("balance").textContent =
-      "₹" + Number(result.balance).toFixed(2);
-    const history = document.getElementById("history");
-    history.innerHTML = "";
-    if(!result.history.length) history.textContent = "No transactions yet.";
-    result.history.forEach(item=>{
-      const line = document.createElement("p");
-      line.textContent = item.type + " | ₹" +
-        Number(item.amount).toFixed(2) + " | " + item.description;
-      history.appendChild(line);
-    });
-
-    const withdrawals = await api("/api/withdrawals");
-    const box = document.getElementById("withdrawHistory");
-    box.innerHTML = "";
-    if(!withdrawals.length) box.textContent = "No withdrawal requests.";
-    withdrawals.forEach(w=>{
-      const line = document.createElement("p");
-      line.textContent = "₹" + Number(w.amount).toFixed(2) +
-        " | " + w.method + " | " + w.status;
-      box.appendChild(line);
-    });
-  } catch(e) {
-    message("history",e.message);
-  }
+function changePaymentFields(){
+ const method=$("withdrawMethod").value;
+ $("upiFields").classList.toggle("hidden",method!=="upi");
+ $("bankFields").classList.toggle("hidden",method!=="bank");
 }
 
-async function withdraw() {
-  try {
-    const result = await api("/api/withdraw","POST",{
-      amount:Number(document.getElementById("withdrawAmount").value),
-      method:document.getElementById("method").value,
-      details:document.getElementById("paymentDetails").value
-    });
-    message("withdrawMsg",result.message);
-    await loadWallet();
-  } catch(e) {
-    message("withdrawMsg",e.message);
+async function withdraw(){
+ try{
+  const method=$("withdrawMethod").value;
+  let paymentDetails;
+
+  if(method==="upi"){
+   const upi=$("upiId").value.trim();
+   if(!upi)throw new Error("Enter UPI ID");
+   paymentDetails={upiId:upi};
+  }else{
+   const name=$("bankName").value.trim();
+   const account=$("accountNumber").value.trim();
+   const ifsc=$("ifsc").value.trim();
+
+   if(!name||!account||!ifsc)throw new Error("Complete bank details");
+   paymentDetails={accountHolder:name,accountNumber:account,ifsc};
   }
+
+  const data=await api("/api/withdrawals",{
+   method:"POST",
+   body:JSON.stringify({
+    amount:Number($("withdrawAmount").value),
+    method,
+    paymentDetails
+   })
+  });
+
+  message("withdrawMessage",data.message,true);
+  loadWallet();
+ }catch(e){
+  message("withdrawMessage",e.message);
+ }
 }
 
-async function copyReferral() {
-  try {
-    await navigator.clipboard.writeText(currentUser.referral_code);
-    alert("Referral code copied");
-  } catch {
-    alert("Your referral code: " + currentUser.referral_code);
-  }
+// REFERRALS
+
+async function loadReferral(){
+ try{
+  const data=await api("/api/referrals");
+  $("refCode").textContent=data.referral.referral_code;
+  $("refCount").textContent=data.referral.total_referrals;
+ }catch(e){
+  $("refCode").textContent="Unavailable";
+ }
 }
 
-async function savePayment() {
-  try {
-    const result = await api("/api/payment-details","POST",{
-      upiId:document.getElementById("upiSave").value,
-      bankDetails:document.getElementById("bankSave").value
-    });
-    alert(result.message);
-  } catch(e) {
-    alert(e.message);
-  }
+function copyReferral(){
+ const code=$("refCode").textContent;
+ if(!code||code==="Loading..."||code==="Unavailable")return;
+
+ navigator.clipboard.writeText(code)
+ .then(()=>showToast("Referral code copied"))
+ .catch(()=>showToast("Copy not supported"));
 }
 
-async function loadAdmin() {
-  if(!currentUser || currentUser.role!=="admin") return;
-  try {
-    const s = await api("/api/admin/summary");
-    document.getElementById("adminSummary").textContent =
-      "Users: " + s.users +
-      " | Posts: " + s.posts +
-      " | Wallet liability: ₹" + s.walletLiability +
-      " | Pending withdrawals: " + s.pendingWithdrawals;
+// ADMIN
 
-    const list = await api("/api/admin/withdrawals");
-    const box = document.getElementById("adminWithdrawals");
-    box.innerHTML = "";
+async function loadAdmin(){
+ try{
+  const data=await api("/api/admin/dashboard");
+  const d=data.dashboard;
 
-    list.forEach(w=>{
-      const card = document.createElement("div");
-      card.className = "card";
-      const info = document.createElement("p");
-      info.textContent = "Request #" + w.id + " | " + w.name +
-        " | User ID: " + w.user_id + " | ₹" + w.amount +
-        " | " + w.method + " | " + w.status +
-        " | Payment: " + w.payment_details;
-      card.appendChild(info);
-
-      if(w.status==="pending" || w.status==="approved") {
-        ["approved","paid","rejected"].forEach(status=>{
-          const b = document.createElement("button");
-          b.textContent = status.toUpperCase();
-          b.onclick = ()=>updateWithdrawal(w.id,status);
-          card.appendChild(b);
-        });
-      }
-      box.appendChild(card);
-    });
-  } catch(e) {
-    message("adminSummary",e.message);
-  }
+  $("adminStats").innerHTML=`
+   <p>Total Users: <b>${esc(d.total_users)}</b></p>
+   <p>Total Posts: <b>${esc(d.total_posts)}</b></p>
+   <p>Pending Withdrawals: <b>${esc(d.pending_withdrawals)}</b></p>
+   <p>Approved Earnings: <b>₹${esc(d.approved_earnings)}</b></p>
+  `;
+ }catch(e){
+  $("adminStats").textContent=e.message;
+ }
 }
 
-async function updateWithdrawal(id,status) {
-  try {
-    await api("/api/admin/withdrawals/"+id+"/status","POST",{status});
-    await loadAdmin();
-  } catch(e) {
-    alert(e.message);
-  }
+function showToast(text){
+ $("globalMessage").innerHTML=
+ `<div class="message success">${esc(text)}</div>`;
+ setTimeout(()=>$("globalMessage").innerHTML="",3000);
 }
 
-async function creditUser() {
-  try {
-    const result = await api("/api/admin/credit","POST",{
-      userId:Number(document.getElementById("creditUser").value),
-      amount:Number(document.getElementById("creditAmount").value),
-      description:document.getElementById("creditDescription").value,
-      reference:document.getElementById("creditReference").value
-    });
-    message("creditMsg",result.message);
-    await loadAdmin();
-  } catch(e) {
-    message("creditMsg",e.message);
-  }
+// AUTO LOGIN
+
+async function init(){
+ if(!token||!currentUser){
+  $("auth").classList.remove("hidden");
+  return;
+ }
+
+ try{
+  await api("/api/auth/me");
+  startApp();
+ }catch(e){
+  logout();
+ }
 }
 
-if(token) startApp();
+init();
+
 </script>
 </body>
 </html>
