@@ -4,10 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100f20">
 
 <title>VINOD AVJS ENTERTAINMENT</title>
 
-<!-- GOOGLE ADSENSE VERIFICATION CODE -->
+<!-- GOOGLE ADSENSE AUTO ADS -->
 <script async
 src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8613836757545149"
 crossorigin="anonymous"></script>
@@ -58,10 +59,7 @@ main{
  margin:16px 0;
 }
 
-h3{
- color:#f3c34c;
- margin-top:0;
-}
+h3{color:#f3c34c;margin-top:0}
 
 input,textarea,select{
  width:100%;
@@ -143,11 +141,23 @@ nav button{
  font-size:32px;
  color:#f3c34c;
  font-weight:bold;
+ overflow-wrap:anywhere;
 }
 
 .hidden{display:none!important}
 
 a{color:#f3c34c}
+
+.ad-space{
+ margin:16px 0;
+ padding:12px;
+ min-height:50px;
+ text-align:center;
+ color:#888;
+ border:1px dashed #484461;
+ border-radius:10px;
+ font-size:12px;
+}
 
 @media(max-width:380px){
  header h2{font-size:18px}
@@ -168,27 +178,30 @@ a{color:#f3c34c}
 
 <main>
 
-<!-- LOGIN AND REGISTRATION -->
+<!-- AUTHENTICATION -->
 
 <section id="authPage" class="page active">
 
 <div class="card">
 
-<h3>Welcome to Royal Entertainment</h3>
+<h3>Welcome to VINOD AVJS ENTERTAINMENT</h3>
 
 <div id="loginBox">
 
 <h3>Login</h3>
 
-<input id="loginEmail" type="email" placeholder="Email">
+<input id="loginEmail" type="email"
+placeholder="Email" autocomplete="email">
 
-<input id="loginPassword" type="password" placeholder="Password">
+<input id="loginPassword" type="password"
+placeholder="Password" autocomplete="current-password">
 
 <button onclick="login()">Login</button>
 
-<p>
-New user?
-<a href="#" onclick="showRegister()">Create Account</a>
+<p>New user?
+<a href="#" onclick="showRegister();return false">
+Create Account
+</a>
 </p>
 
 </div>
@@ -197,27 +210,33 @@ New user?
 
 <h3>Create Account</h3>
 
-<input id="regName" placeholder="Full Name">
+<input id="regName" placeholder="Full Name"
+maxlength="100" autocomplete="name">
 
-<input id="regEmail" type="email" placeholder="Email">
+<input id="regEmail" type="email"
+placeholder="Email" autocomplete="email">
 
-<input id="regPassword" type="password" placeholder="Password (minimum 8 characters)">
+<input id="regPassword" type="password"
+placeholder="Password (minimum 8 characters)"
+autocomplete="new-password">
 
-<input id="regReferral" placeholder="Referral Code (optional)">
+<input id="regReferral"
+placeholder="Referral Code (optional)">
 
 <button onclick="register()">Register</button>
 
-<p>
-Already registered?
-<a href="#" onclick="showLogin()">Login</a>
+<p>Already registered?
+<a href="#" onclick="showLogin();return false">
+Login
+</a>
 </p>
 
 </div>
-
 </div>
+
 </section>
 
-<!-- HOME PAGE -->
+<!-- HOME -->
 
 <section id="homePage" class="page">
 
@@ -231,21 +250,26 @@ Already registered?
 
 </div>
 
-<!-- CREATE POST -->
+<!-- GOOGLE ADSENSE AUTO ADS -->
+<div class="ad-space">
+Advertisement
+</div>
 
 <div class="card">
 
 <h3>Create Post</h3>
 
-<textarea id="postContent" placeholder="What's on your mind?"></textarea>
+<textarea id="postContent"
+placeholder="What's on your mind?"
+maxlength="5000"></textarea>
 
-<input id="postImage" placeholder="Image URL (optional)">
+<input id="postImage"
+type="url"
+placeholder="Image URL (optional)">
 
 <button onclick="createPost()">Publish Post</button>
 
 </div>
-
-<!-- COMMUNITY FEED -->
 
 <div class="card">
 
@@ -257,7 +281,7 @@ Already registered?
 
 </section>
 
-<!-- WALLET PAGE -->
+<!-- WALLET -->
 
 <section id="walletPage" class="page">
 
@@ -273,13 +297,19 @@ Already registered?
 
 </div>
 
+<div class="ad-space">Advertisement</div>
+
 <div class="card">
 
 <h3>Withdraw Money</h3>
 
 <p class="muted">Minimum withdrawal ₹100</p>
 
-<input id="withdrawAmount" type="number" min="100" placeholder="Amount in ₹">
+<input id="withdrawAmount"
+type="number"
+min="100"
+max="100000"
+placeholder="Amount in ₹">
 
 <select id="withdrawMethod">
 
@@ -289,7 +319,8 @@ Already registered?
 
 </select>
 
-<textarea id="withdrawDetails" placeholder="UPI ID or bank account details"></textarea>
+<textarea id="withdrawDetails"
+placeholder="UPI ID or bank account details"></textarea>
 
 <button onclick="withdraw()">Submit Withdrawal</button>
 
@@ -313,7 +344,7 @@ Already registered?
 
 </section>
 
-<!-- REFER PAGE -->
+<!-- REFER -->
 
 <section id="referPage" class="page">
 
@@ -328,14 +359,15 @@ Already registered?
 <button onclick="copyReferral()">Copy Referral Code</button>
 
 <p class="muted">
-Referral rewards are credited only after eligibility and verification.
+Referral rewards are credited only after eligibility
+and verification.
 </p>
 
 </div>
 
 </section>
 
-<!-- PROFILE PAGE -->
+<!-- PROFILE -->
 
 <section id="profilePage" class="page">
 
@@ -369,15 +401,25 @@ Referral rewards are credited only after eligibility and verification.
 
 <script>
 
+// BACKEND URL
+
 const API = "https://vinu-js-backend.onrender.com";
 
 let token = localStorage.getItem("royal_token") || "";
 
 let currentUser = null;
 
+
+// MESSAGE
+
 function message(text){
+
  document.getElementById("notice").textContent=text;
+
 }
+
+
+// API REQUEST
 
 async function request(path,options={}){
 
@@ -393,12 +435,18 @@ async function request(path,options={}){
  let response;
 
  try{
+
   response=await fetch(API+path,{
    ...options,
    headers
   });
+
  }catch(e){
-  throw new Error("Backend connection failed. Render server check karein.");
+
+  throw new Error(
+   "Backend connection failed. Render server check karein."
+  );
+
  }
 
  const data=await response.json().catch(()=>({
@@ -406,11 +454,17 @@ async function request(path,options={}){
  }));
 
  if(!response.ok){
+
   throw new Error(data.error||"Request failed");
+
  }
 
  return data;
+
 }
+
+
+// PAGE NAVIGATION
 
 function showPage(id){
 
@@ -421,34 +475,65 @@ function showPage(id){
  document.getElementById(id).classList.add("active");
 
  message("");
+
 }
+
+
+// REGISTRATION FORM
 
 function showRegister(){
 
  document.getElementById("loginBox").classList.add("hidden");
 
  document.getElementById("registerBox").classList.remove("hidden");
+
+ message("");
+
 }
+
 
 function showLogin(){
 
  document.getElementById("registerBox").classList.add("hidden");
 
  document.getElementById("loginBox").classList.remove("hidden");
+
+ message("");
+
 }
+
+
+// REGISTER
 
 async function register(){
 
  try{
 
+  const name=document.getElementById("regName").value.trim();
+
+  const email=document.getElementById("regEmail").value.trim();
+
+  const password=document.getElementById("regPassword").value;
+
+  const referralCode=document.getElementById("regReferral").value.trim();
+
+  if(!name || !email || password.length<8){
+
+   throw new Error("Name, valid email and minimum 8 character password required.");
+
+  }
+
   const data=await request("/api/register",{
+
    method:"POST",
+
    body:JSON.stringify({
-    name:document.getElementById("regName").value,
-    email:document.getElementById("regEmail").value,
-    password:document.getElementById("regPassword").value,
-    referralCode:document.getElementById("regReferral").value
+    name,
+    email,
+    password,
+    referralCode
    })
+
   });
 
   token=data.token;
@@ -460,20 +545,33 @@ async function register(){
   message("Registration successful!");
 
  }catch(e){
+
   message(e.message);
+
  }
+
 }
+
+
+// LOGIN
 
 async function login(){
 
  try{
 
+  const email=document.getElementById("loginEmail").value.trim();
+
+  const password=document.getElementById("loginPassword").value;
+
   const data=await request("/api/login",{
+
    method:"POST",
+
    body:JSON.stringify({
-    email:document.getElementById("loginEmail").value,
-    password:document.getElementById("loginPassword").value
+    email,
+    password
    })
+
   });
 
   token=data.token;
@@ -485,9 +583,53 @@ async function login(){
   message("Login successful!");
 
  }catch(e){
+
   message(e.message);
+
  }
+
 }
+
+
+// HTML SECURITY
+
+function escapeHTML(value){
+
+ return String(value??"").replace(/[&<>"']/g,c=>({
+
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+
+ })[c]);
+
+}
+
+
+// SAFE IMAGE URL
+
+function safeImageUrl(value){
+
+ try{
+
+  const url=new URL(String(value));
+
+  if(url.protocol==="https:" || url.protocol==="http:"){
+
+   return url.href;
+
+  }
+
+ }catch(e){}
+
+ return "";
+
+}
+
+
+// START APPLICATION
 
 async function startApp(){
 
@@ -504,6 +646,7 @@ async function startApp(){
   currentUser.referral_code;
 
  document.getElementById("profileInfo").innerHTML=
+
   "Name: "+escapeHTML(currentUser.name)+
   "<br><br>Email: "+escapeHTML(currentUser.email)+
   "<br><br>User ID: "+escapeHTML(currentUser.id);
@@ -513,33 +656,35 @@ async function startApp(){
  await loadFeed();
 
  await loadWallet();
+
 }
 
-function escapeHTML(value){
 
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- })[c]);
-}
+// LOAD COMMUNITY FEED
 
 async function loadFeed(){
+
+ const feed=document.getElementById("feed");
+
+ feed.textContent="Loading posts...";
 
  try{
 
   const posts=await request("/api/posts");
 
-  const feed=document.getElementById("feed");
-
   if(!posts.length){
+
    feed.textContent="No posts yet. Be the first to publish!";
+
    return;
+
   }
 
-  feed.innerHTML=posts.map(p=>`
+  feed.innerHTML=posts.map(p=>{
+
+   const image=safeImageUrl(p.image_url);
+
+   return `
 
    <div class="post">
 
@@ -547,9 +692,10 @@ async function loadFeed(){
 
     <p>${escapeHTML(p.content)}</p>
 
-    ${p.image_url?
-     `<img src="${escapeHTML(p.image_url)}"
+    ${image?
+     `<img src="${escapeHTML(image)}"
       loading="lazy"
+      alt="Post image"
       onerror="this.style.display='none'">`
      :""
     }
@@ -559,19 +705,28 @@ async function loadFeed(){
     <p>❤️ ${Number(p.likes)||0}</p>
 
     ${token?
-     `<button onclick="likePost(${Number(p.id)})">Like / Unlike</button>`
+     `<button onclick="likePost(${Number(p.id)})">
+       Like / Unlike
+      </button>`
      :""
     }
 
    </div>
 
-  `).join("");
+   `;
+
+  }).join("");
 
  }catch(e){
 
-  document.getElementById("feed").textContent=e.message;
+  feed.textContent=e.message;
+
  }
+
 }
+
+
+// CREATE POST
 
 async function createPost(){
 
@@ -581,46 +736,73 @@ async function createPost(){
 
   const image=document.getElementById("postImage").value.trim();
 
-  if(!content){
-   message("Please write something before publishing.");
-   return;
+  if(!content && !image){
+
+   throw new Error("Please write something before publishing.");
+
+  }
+
+  if(image && !safeImageUrl(image)){
+
+   throw new Error("Please enter a valid HTTP or HTTPS image URL.");
+
   }
 
   await request("/api/posts",{
+
    method:"POST",
+
    body:JSON.stringify({
+
     content:content,
+
     image_url:image
+
    })
+
   });
 
   document.getElementById("postContent").value="";
 
   document.getElementById("postImage").value="";
 
-  message("Post published!");
+  message("Post published successfully!");
 
   await loadFeed();
 
  }catch(e){
+
   message(e.message);
+
  }
+
 }
+
+
+// LIKE / UNLIKE
 
 async function likePost(id){
 
  try{
 
   await request("/api/posts/"+id+"/like",{
+
    method:"POST"
+
   });
 
   await loadFeed();
 
  }catch(e){
+
   message(e.message);
+
  }
+
 }
+
+
+// LOAD WALLET
 
 async function loadWallet(){
 
@@ -629,6 +811,7 @@ async function loadWallet(){
   const data=await request("/api/wallet");
 
   document.getElementById("balance").textContent=
+
    "₹"+Number(data.balance).toFixed(2);
 
   const transactions=Array.isArray(data.transactions)
@@ -681,8 +864,13 @@ async function loadWallet(){
   document.getElementById("transactions").textContent=e.message;
 
   document.getElementById("withdrawals").textContent=e.message;
+
  }
+
 }
+
+
+// WITHDRAW MONEY
 
 async function withdraw(){
 
@@ -693,34 +881,53 @@ async function withdraw(){
   );
 
   if(!Number.isFinite(amount)||amount<100){
-   message("Minimum withdrawal ₹100");
-   return;
+
+   throw new Error("Minimum withdrawal ₹100");
+
   }
 
   const details=document.getElementById("withdrawDetails").value.trim();
 
   if(!details){
-   message("Please enter UPI ID or bank details.");
-   return;
+
+   throw new Error("Please enter UPI ID or bank details.");
+
   }
 
   const data=await request("/api/withdraw",{
+
    method:"POST",
+
    body:JSON.stringify({
+
     amount,
+
     method:document.getElementById("withdrawMethod").value,
+
     account_details:details
+
    })
+
   });
+
+  document.getElementById("withdrawAmount").value="";
+
+  document.getElementById("withdrawDetails").value="";
 
   message(data.message);
 
   await loadWallet();
 
  }catch(e){
+
   message(e.message);
+
  }
+
 }
+
+
+// COPY REFERRAL CODE
 
 async function copyReferral(){
 
@@ -737,8 +944,13 @@ async function copyReferral(){
  }catch(e){
 
   message("Referral code: "+currentUser.referral_code);
+
  }
+
 }
+
+
+// LOGOUT
 
 function logout(){
 
@@ -754,8 +966,12 @@ function logout(){
 
  showLogin();
 
- message("Logged out");
+ message("Logged out successfully.");
+
 }
+
+
+// AUTO LOGIN
 
 async function initialize(){
 
@@ -771,11 +987,20 @@ async function initialize(){
 
   token="";
 
+  currentUser=null;
+
+  document.getElementById("bottomNav").classList.add("hidden");
+
   showPage("authPage");
 
   message("Please login again: "+e.message);
+
  }
+
 }
+
+
+// START
 
 initialize();
 
