@@ -4,7 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>VINOD AVJS ENTERTAINMENT</title>
+
+<!-- GOOGLE ADSENSE VERIFICATION CODE -->
+<script async
+src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8613836757545149"
+crossorigin="anonymous"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -370,9 +376,7 @@ let token = localStorage.getItem("royal_token") || "";
 let currentUser = null;
 
 function message(text){
-
  document.getElementById("notice").textContent=text;
-
 }
 
 async function request(path,options={}){
@@ -389,16 +393,12 @@ async function request(path,options={}){
  let response;
 
  try{
-
   response=await fetch(API+path,{
    ...options,
    headers
   });
-
  }catch(e){
-
   throw new Error("Backend connection failed. Render server check karein.");
-
  }
 
  const data=await response.json().catch(()=>({
@@ -410,7 +410,6 @@ async function request(path,options={}){
  }
 
  return data;
-
 }
 
 function showPage(id){
@@ -422,7 +421,6 @@ function showPage(id){
  document.getElementById(id).classList.add("active");
 
  message("");
-
 }
 
 function showRegister(){
@@ -430,7 +428,6 @@ function showRegister(){
  document.getElementById("loginBox").classList.add("hidden");
 
  document.getElementById("registerBox").classList.remove("hidden");
-
 }
 
 function showLogin(){
@@ -438,7 +435,6 @@ function showLogin(){
  document.getElementById("registerBox").classList.add("hidden");
 
  document.getElementById("loginBox").classList.remove("hidden");
-
 }
 
 async function register(){
@@ -446,21 +442,13 @@ async function register(){
  try{
 
   const data=await request("/api/register",{
-
    method:"POST",
-
    body:JSON.stringify({
-
     name:document.getElementById("regName").value,
-
     email:document.getElementById("regEmail").value,
-
     password:document.getElementById("regPassword").value,
-
     referralCode:document.getElementById("regReferral").value
-
    })
-
   });
 
   token=data.token;
@@ -472,11 +460,8 @@ async function register(){
   message("Registration successful!");
 
  }catch(e){
-
   message(e.message);
-
  }
-
 }
 
 async function login(){
@@ -484,17 +469,11 @@ async function login(){
  try{
 
   const data=await request("/api/login",{
-
    method:"POST",
-
    body:JSON.stringify({
-
     email:document.getElementById("loginEmail").value,
-
     password:document.getElementById("loginPassword").value
-
    })
-
   });
 
   token=data.token;
@@ -506,11 +485,8 @@ async function login(){
   message("Login successful!");
 
  }catch(e){
-
   message(e.message);
-
  }
-
 }
 
 async function startApp(){
@@ -537,21 +513,17 @@ async function startApp(){
  await loadFeed();
 
  await loadWallet();
-
 }
 
 function escapeHTML(value){
 
  return String(value??"").replace(/[&<>"']/g,c=>({
-
   "&":"&amp;",
   "<":"&lt;",
   ">":"&gt;",
   '"':"&quot;",
   "'":"&#39;"
-
  })[c]);
-
 }
 
 async function loadFeed(){
@@ -563,11 +535,8 @@ async function loadFeed(){
   const feed=document.getElementById("feed");
 
   if(!posts.length){
-
    feed.textContent="No posts yet. Be the first to publish!";
-
    return;
-
   }
 
   feed.innerHTML=posts.map(p=>`
@@ -587,7 +556,7 @@ async function loadFeed(){
 
     <p class="muted">${escapeHTML(p.created_at)}</p>
 
-    <p>❤️ ${p.likes}</p>
+    <p>❤️ ${Number(p.likes)||0}</p>
 
     ${token?
      `<button onclick="likePost(${Number(p.id)})">Like / Unlike</button>`
@@ -601,9 +570,7 @@ async function loadFeed(){
  }catch(e){
 
   document.getElementById("feed").textContent=e.message;
-
  }
-
 }
 
 async function createPost(){
@@ -615,25 +582,16 @@ async function createPost(){
   const image=document.getElementById("postImage").value.trim();
 
   if(!content){
-
    message("Please write something before publishing.");
-
    return;
-
   }
 
   await request("/api/posts",{
-
    method:"POST",
-
    body:JSON.stringify({
-
     content:content,
-
     image_url:image
-
    })
-
   });
 
   document.getElementById("postContent").value="";
@@ -645,11 +603,8 @@ async function createPost(){
   await loadFeed();
 
  }catch(e){
-
   message(e.message);
-
  }
-
 }
 
 async function likePost(id){
@@ -657,19 +612,14 @@ async function likePost(id){
  try{
 
   await request("/api/posts/"+id+"/like",{
-
    method:"POST"
-
   });
 
   await loadFeed();
 
  }catch(e){
-
   message(e.message);
-
  }
-
 }
 
 async function loadWallet(){
@@ -679,14 +629,16 @@ async function loadWallet(){
   const data=await request("/api/wallet");
 
   document.getElementById("balance").textContent=
-
    "₹"+Number(data.balance).toFixed(2);
+
+  const transactions=Array.isArray(data.transactions)
+   ?data.transactions:[];
 
   document.getElementById("transactions").innerHTML=
 
-   data.transactions.length?
+   transactions.length?
 
-   data.transactions.map(t=>`
+   transactions.map(t=>`
 
     <div class="post">
 
@@ -729,9 +681,7 @@ async function loadWallet(){
   document.getElementById("transactions").textContent=e.message;
 
   document.getElementById("withdrawals").textContent=e.message;
-
  }
-
 }
 
 async function withdraw(){
@@ -743,37 +693,24 @@ async function withdraw(){
   );
 
   if(!Number.isFinite(amount)||amount<100){
-
    message("Minimum withdrawal ₹100");
-
    return;
-
   }
 
   const details=document.getElementById("withdrawDetails").value.trim();
 
   if(!details){
-
    message("Please enter UPI ID or bank details.");
-
    return;
-
   }
 
   const data=await request("/api/withdraw",{
-
    method:"POST",
-
    body:JSON.stringify({
-
     amount,
-
     method:document.getElementById("withdrawMethod").value,
-
     account_details:details
-
    })
-
   });
 
   message(data.message);
@@ -781,14 +718,13 @@ async function withdraw(){
   await loadWallet();
 
  }catch(e){
-
   message(e.message);
-
  }
-
 }
 
 async function copyReferral(){
+
+ if(!currentUser)return;
 
  try{
 
@@ -801,9 +737,7 @@ async function copyReferral(){
  }catch(e){
 
   message("Referral code: "+currentUser.referral_code);
-
  }
-
 }
 
 function logout(){
@@ -821,7 +755,6 @@ function logout(){
  showLogin();
 
  message("Logged out");
-
 }
 
 async function initialize(){
@@ -841,9 +774,7 @@ async function initialize(){
   showPage("authPage");
 
   message("Please login again: "+e.message);
-
  }
-
 }
 
 initialize();
