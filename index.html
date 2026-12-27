@@ -5,37 +5,152 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VINOD AVJS ENTERTAINMENT</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100f20;color:#fff;font-family:Arial,sans-serif;padding-bottom:90px}
-header{background:#1b1933;padding:20px 12px;text-align:center;border-bottom:1px solid #383451;position:sticky;top:0;z-index:5}
-header h2{margin:0;color:#f3c34c;font-size:22px}
-header p{margin:7px 0 0;color:#bbb}
-main{max-width:750px;margin:auto;padding:16px}
-.card{background:#1d1b38;border:1px solid #393653;border-radius:18px;padding:22px;margin:16px 0}
-h3{color:#f3c34c;margin-top:0}
-input,textarea,select{width:100%;padding:15px;margin:9px 0;background:#292741;color:white;border:1px solid #484461;border-radius:10px;font-size:16px}
+
+body{
+ margin:0;
+ background:#100f20;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ padding-bottom:90px;
+}
+
+header{
+ background:#1b1933;
+ padding:20px 12px;
+ text-align:center;
+ border-bottom:1px solid #383451;
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+
+header h2{
+ margin:0;
+ color:#f3c34c;
+ font-size:22px;
+}
+
+header p{
+ margin:7px 0 0;
+ color:#bbb;
+}
+
+main{
+ max-width:750px;
+ margin:auto;
+ padding:16px;
+}
+
+.card{
+ background:#1d1b38;
+ border:1px solid #393653;
+ border-radius:18px;
+ padding:22px;
+ margin:16px 0;
+}
+
+h3{
+ color:#f3c34c;
+ margin-top:0;
+}
+
+input,textarea,select{
+ width:100%;
+ padding:15px;
+ margin:9px 0;
+ background:#292741;
+ color:white;
+ border:1px solid #484461;
+ border-radius:10px;
+ font-size:16px;
+}
+
 textarea{min-height:90px}
-button{background:#efbd42;color:#171321;border:0;padding:14px 20px;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer;margin:5px 2px}
+
+button{
+ background:#efbd42;
+ color:#171321;
+ border:0;
+ padding:14px 20px;
+ border-radius:10px;
+ font-weight:bold;
+ font-size:15px;
+ cursor:pointer;
+ margin:5px 2px;
+}
+
 button:disabled{opacity:.5}
-.danger{background:#ad354c;color:white}
-nav{position:fixed;bottom:0;left:0;right:0;background:#1b1933;display:flex;justify-content:space-around;padding:12px 3px;z-index:10}
-nav button{padding:12px 10px;font-size:13px}
+
+.danger{
+ background:#ad354c;
+ color:white;
+}
+
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ background:#1b1933;
+ display:flex;
+ justify-content:space-around;
+ padding:12px 3px;
+ z-index:10;
+}
+
+nav button{
+ padding:12px 10px;
+ font-size:13px;
+}
+
 .page{display:none}
 .page.active{display:block}
-.notice{text-align:center;color:#f3c34c;padding:10px;overflow-wrap:anywhere}
-.post{border-bottom:1px solid #444;padding:15px 0}
-.post img{width:100%;max-height:350px;object-fit:cover;border-radius:10px}
-.muted{color:#aaa;font-size:14px}
-.big{font-size:32px;color:#f3c34c;font-weight:bold}
+
+.notice{
+ text-align:center;
+ color:#f3c34c;
+ padding:10px;
+ overflow-wrap:anywhere;
+}
+
+.post{
+ border-bottom:1px solid #444;
+ padding:15px 0;
+}
+
+.post img{
+ width:100%;
+ max-height:350px;
+ object-fit:cover;
+ border-radius:10px;
+}
+
+.muted{
+ color:#aaa;
+ font-size:14px;
+}
+
+.big{
+ font-size:32px;
+ color:#f3c34c;
+ font-weight:bold;
+}
+
 .hidden{display:none!important}
-.ad-box{background:#19172e;border:1px solid #393653;border-radius:12px;padding:12px;margin:16px auto;text-align:center;overflow:hidden}
-.ad-label{font-size:10px;color:#aaa;margin-bottom:8px}
-.ad-300{width:100%;max-width:324px;min-height:270px}
-.ad-320{width:100%;max-width:340px;min-height:70px}
-.ad-300 iframe{max-width:100%}
+
+a{color:#f3c34c}
+
+@media(max-width:380px){
+ header h2{font-size:18px}
+ nav button{font-size:11px;padding:10px 6px}
+ .card{padding:16px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -47,412 +162,692 @@ nav button{padding:12px 10px;font-size:13px}
 
 <main>
 
+<!-- LOGIN AND REGISTRATION -->
+
 <section id="authPage" class="page active">
+
 <div class="card">
+
 <h3>Welcome to Royal Entertainment</h3>
 
 <div id="loginBox">
+
 <h3>Login</h3>
+
 <input id="loginEmail" type="email" placeholder="Email">
+
 <input id="loginPassword" type="password" placeholder="Password">
+
 <button onclick="login()">Login</button>
-<p>New user? <a href="#" onclick="showRegister()">Create Account</a></p>
+
+<p>
+New user?
+<a href="#" onclick="showRegister()">Create Account</a>
+</p>
+
 </div>
 
 <div id="registerBox" class="hidden">
+
 <h3>Create Account</h3>
+
 <input id="regName" placeholder="Full Name">
+
 <input id="regEmail" type="email" placeholder="Email">
+
 <input id="regPassword" type="password" placeholder="Password (minimum 8 characters)">
+
 <input id="regReferral" placeholder="Referral Code (optional)">
+
 <button onclick="register()">Register</button>
-<p>Already registered? <a href="#" onclick="showLogin()">Login</a></p>
+
+<p>
+Already registered?
+<a href="#" onclick="showLogin()">Login</a>
+</p>
+
 </div>
+
 </div>
 </section>
+
+<!-- HOME PAGE -->
 
 <section id="homePage" class="page">
 
 <div class="card">
+
 <h3 id="welcome">Welcome 👋</h3>
+
 <p>Welcome to your entertainment community.</p>
+
 <button onclick="loadFeed()">Refresh Feed</button>
+
 </div>
 
-<!-- 300 x 250 AD -->
-<div class="ad-box ad-300">
-<div class="ad-label">ADVERTISEMENT</div>
-<script>
-var atOptions = {
-'key' : 'a0b099bb75b5729bf0429ecb4d101b73',
-'format' : 'iframe',
-'height' : 250,
-'width' : 300,
-'params' : {}
-};
-</script>
-<script data-cfasync="false" src="https://brijmohan.org/22/a0b099bb75b5729bf0429ecb4d101b73"></script>
-</div>
+<!-- CREATE POST -->
 
 <div class="card">
+
 <h3>Create Post</h3>
+
 <textarea id="postContent" placeholder="What's on your mind?"></textarea>
+
 <input id="postImage" placeholder="Image URL (optional)">
+
 <button onclick="createPost()">Publish Post</button>
+
 </div>
 
-<!-- 320 x 50 AD -->
-<div class="ad-box ad-320">
-<div class="ad-label">ADVERTISEMENT</div>
-<script>
-atOptions = {
-'key' : '677ebb9609b027e05b9a21a83db5de6c',
-'format' : 'iframe',
-'height' : 50,
-'width' : 320,
-'params' : {}
-};
-</script>
-<script data-cfasync="false" src="https://brijmohan.org/22/677ebb9609b027e05b9a21a83db5de6c"></script>
-</div>
+<!-- COMMUNITY FEED -->
 
 <div class="card">
+
 <h3>Community Feed</h3>
+
 <div id="feed">Loading...</div>
+
 </div>
+
 </section>
+
+<!-- WALLET PAGE -->
 
 <section id="walletPage" class="page">
 
 <div class="card">
+
 <h3>My Wallet</h3>
+
 <div class="big" id="balance">₹0.00</div>
+
 <p class="muted">Your verified available balance</p>
+
 <button onclick="loadWallet()">Refresh Balance</button>
+
 </div>
 
 <div class="card">
+
 <h3>Withdraw Money</h3>
+
 <p class="muted">Minimum withdrawal ₹100</p>
+
 <input id="withdrawAmount" type="number" min="100" placeholder="Amount in ₹">
+
 <select id="withdrawMethod">
+
 <option value="UPI">UPI - PhonePe / Google Pay</option>
+
 <option value="Bank">Bank Account</option>
+
 </select>
+
 <textarea id="withdrawDetails" placeholder="UPI ID or bank account details"></textarea>
+
 <button onclick="withdraw()">Submit Withdrawal</button>
+
 </div>
 
 <div class="card">
+
 <h3>Transaction History</h3>
+
 <div id="transactions">Loading...</div>
+
 </div>
 
 <div class="card">
+
 <h3>Withdrawal History</h3>
+
 <div id="withdrawals">Loading...</div>
+
 </div>
 
 </section>
+
+<!-- REFER PAGE -->
 
 <section id="referPage" class="page">
+
 <div class="card">
+
 <h3>Refer & Earn</h3>
+
 <p>Share your referral code with friends.</p>
+
 <div class="big" id="referralCode">---</div>
+
 <button onclick="copyReferral()">Copy Referral Code</button>
-<p class="muted">Referral rewards are credited only after eligibility and verification.</p>
+
+<p class="muted">
+Referral rewards are credited only after eligibility and verification.
+</p>
+
 </div>
+
 </section>
 
+<!-- PROFILE PAGE -->
+
 <section id="profilePage" class="page">
+
 <div class="card">
+
 <h3>My Profile</h3>
+
 <p id="profileInfo">Loading...</p>
+
 <button class="danger" onclick="logout()">Logout</button>
+
 </div>
+
 </section>
 
 </main>
 
+<!-- BOTTOM NAVIGATION -->
+
 <nav id="bottomNav" class="hidden">
+
 <button onclick="showPage('homePage')">🏠 Home</button>
+
 <button onclick="showPage('walletPage');loadWallet()">💰 Wallet</button>
+
 <button onclick="showPage('referPage')">🎁 Refer</button>
+
 <button onclick="showPage('profilePage')">👤 Profile</button>
+
 </nav>
 
 <script>
+
 const API = "https://vinu-js-backend.onrender.com";
 
 let token = localStorage.getItem("royal_token") || "";
+
 let currentUser = null;
 
 function message(text){
+
  document.getElementById("notice").textContent=text;
+
 }
 
 async function request(path,options={}){
+
  const headers={
   "Content-Type":"application/json",
   ...(options.headers||{})
  };
 
- if(token) headers.Authorization="Bearer "+token;
+ if(token){
+  headers.Authorization="Bearer "+token;
+ }
 
  let response;
 
  try{
-  response=await fetch(API+path,{...options,headers});
+
+  response=await fetch(API+path,{
+   ...options,
+   headers
+  });
+
  }catch(e){
+
   throw new Error("Backend connection failed. Render server check karein.");
+
  }
 
- const data=await response.json().catch(()=>({error:"Invalid server response"}));
+ const data=await response.json().catch(()=>({
+  error:"Invalid server response"
+ }));
 
- if(!response.ok) throw new Error(data.error||"Request failed");
+ if(!response.ok){
+  throw new Error(data.error||"Request failed");
+ }
 
  return data;
+
 }
 
 function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+
  document.getElementById(id).classList.add("active");
+
  message("");
+
 }
 
 function showRegister(){
+
  document.getElementById("loginBox").classList.add("hidden");
+
  document.getElementById("registerBox").classList.remove("hidden");
+
 }
 
 function showLogin(){
+
  document.getElementById("registerBox").classList.add("hidden");
+
  document.getElementById("loginBox").classList.remove("hidden");
+
 }
 
 async function register(){
+
  try{
+
   const data=await request("/api/register",{
+
    method:"POST",
+
    body:JSON.stringify({
+
     name:document.getElementById("regName").value,
+
     email:document.getElementById("regEmail").value,
+
     password:document.getElementById("regPassword").value,
+
     referralCode:document.getElementById("regReferral").value
+
    })
+
   });
 
   token=data.token;
+
   localStorage.setItem("royal_token",token);
 
   await startApp();
+
   message("Registration successful!");
 
  }catch(e){
+
   message(e.message);
+
  }
+
 }
 
 async function login(){
+
  try{
+
   const data=await request("/api/login",{
+
    method:"POST",
+
    body:JSON.stringify({
+
     email:document.getElementById("loginEmail").value,
+
     password:document.getElementById("loginPassword").value
+
    })
+
   });
 
   token=data.token;
+
   localStorage.setItem("royal_token",token);
 
   await startApp();
+
   message("Login successful!");
 
  }catch(e){
+
   message(e.message);
+
  }
+
 }
 
 async function startApp(){
+
  currentUser=await request("/api/me");
 
  document.getElementById("authPage").classList.remove("active");
+
  document.getElementById("bottomNav").classList.remove("hidden");
 
- document.getElementById("welcome").textContent="Welcome, "+currentUser.name+" 👋";
- document.getElementById("referralCode").textContent=currentUser.referral_code;
+ document.getElementById("welcome").textContent=
+  "Welcome, "+currentUser.name+" 👋";
+
+ document.getElementById("referralCode").textContent=
+  currentUser.referral_code;
 
  document.getElementById("profileInfo").innerHTML=
   "Name: "+escapeHTML(currentUser.name)+
   "<br><br>Email: "+escapeHTML(currentUser.email)+
-  "<br><br>User ID: "+currentUser.id;
+  "<br><br>User ID: "+escapeHTML(currentUser.id);
 
  showPage("homePage");
 
  await loadFeed();
+
  await loadWallet();
+
 }
 
 function escapeHTML(value){
+
  return String(value??"").replace(/[&<>"']/g,c=>({
+
   "&":"&amp;",
   "<":"&lt;",
   ">":"&gt;",
   '"':"&quot;",
   "'":"&#39;"
+
  })[c]);
+
 }
 
 async function loadFeed(){
+
  try{
+
   const posts=await request("/api/posts");
+
   const feed=document.getElementById("feed");
 
   if(!posts.length){
+
    feed.textContent="No posts yet. Be the first to publish!";
+
    return;
+
   }
 
   feed.innerHTML=posts.map(p=>`
+
    <div class="post">
+
     <b>${escapeHTML(p.name)}</b>
+
     <p>${escapeHTML(p.content)}</p>
-    ${p.image_url?`<img src="${escapeHTML(p.image_url)}" loading="lazy" onerror="this.style.display='none'">`:""}
+
+    ${p.image_url?
+     `<img src="${escapeHTML(p.image_url)}"
+      loading="lazy"
+      onerror="this.style.display='none'">`
+     :""
+    }
+
     <p class="muted">${escapeHTML(p.created_at)}</p>
+
     <p>❤️ ${p.likes}</p>
-    ${token?`<button onclick="likePost(${p.id})">Like / Unlike</button>`:""}
+
+    ${token?
+     `<button onclick="likePost(${Number(p.id)})">Like / Unlike</button>`
+     :""
+    }
+
    </div>
+
   `).join("");
 
  }catch(e){
+
   document.getElementById("feed").textContent=e.message;
+
  }
+
 }
 
 async function createPost(){
+
  try{
+
+  const content=document.getElementById("postContent").value.trim();
+
+  const image=document.getElementById("postImage").value.trim();
+
+  if(!content){
+
+   message("Please write something before publishing.");
+
+   return;
+
+  }
+
   await request("/api/posts",{
+
    method:"POST",
+
    body:JSON.stringify({
-    content:document.getElementById("postContent").value,
-    image_url:document.getElementById("postImage").value
+
+    content:content,
+
+    image_url:image
+
    })
+
   });
 
   document.getElementById("postContent").value="";
+
   document.getElementById("postImage").value="";
 
   message("Post published!");
+
   await loadFeed();
 
  }catch(e){
+
   message(e.message);
+
  }
+
 }
 
 async function likePost(id){
+
  try{
-  await request("/api/posts/"+id+"/like",{method:"POST"});
+
+  await request("/api/posts/"+id+"/like",{
+
+   method:"POST"
+
+  });
+
   await loadFeed();
+
  }catch(e){
+
   message(e.message);
+
  }
+
 }
 
 async function loadWallet(){
+
  try{
+
   const data=await request("/api/wallet");
 
   document.getElementById("balance").textContent=
+
    "₹"+Number(data.balance).toFixed(2);
 
   document.getElementById("transactions").innerHTML=
+
    data.transactions.length?
+
    data.transactions.map(t=>`
+
     <div class="post">
+
     ${escapeHTML(t.description)}<br>
+
     ₹${escapeHTML(t.amount)}
-    <p class="muted">${escapeHTML(t.type)} • ${escapeHTML(t.created_at)}</p>
+
+    <p class="muted">
+    ${escapeHTML(t.type)} • ${escapeHTML(t.created_at)}
+    </p>
+
     </div>
+
    `).join("")
+
    :"No transactions yet";
 
   const list=await request("/api/withdrawals");
 
   document.getElementById("withdrawals").innerHTML=
+
    list.length?
+
    list.map(w=>`
+
     <div class="post">
+
     ₹${escapeHTML(w.amount)} • ${escapeHTML(w.method)}
+
     <p>Status: ${escapeHTML(w.status)}</p>
+
     </div>
+
    `).join("")
+
    :"No withdrawals yet";
 
  }catch(e){
+
   document.getElementById("transactions").textContent=e.message;
+
   document.getElementById("withdrawals").textContent=e.message;
+
  }
+
 }
 
 async function withdraw(){
+
  try{
-  const amount=Number(document.getElementById("withdrawAmount").value);
+
+  const amount=Number(
+   document.getElementById("withdrawAmount").value
+  );
+
+  if(!Number.isFinite(amount)||amount<100){
+
+   message("Minimum withdrawal ₹100");
+
+   return;
+
+  }
+
+  const details=document.getElementById("withdrawDetails").value.trim();
+
+  if(!details){
+
+   message("Please enter UPI ID or bank details.");
+
+   return;
+
+  }
 
   const data=await request("/api/withdraw",{
+
    method:"POST",
+
    body:JSON.stringify({
+
     amount,
+
     method:document.getElementById("withdrawMethod").value,
-    account_details:document.getElementById("withdrawDetails").value
+
+    account_details:details
+
    })
+
   });
 
   message(data.message);
+
   await loadWallet();
 
  }catch(e){
+
   message(e.message);
+
  }
+
 }
 
 async function copyReferral(){
+
  try{
-  await navigator.clipboard.writeText(currentUser.referral_code);
+
+  await navigator.clipboard.writeText(
+   currentUser.referral_code
+  );
+
   message("Referral code copied!");
+
  }catch(e){
+
   message("Referral code: "+currentUser.referral_code);
+
  }
+
 }
 
 function logout(){
+
  localStorage.removeItem("royal_token");
+
  token="";
+
  currentUser=null;
 
  document.getElementById("bottomNav").classList.add("hidden");
 
  showPage("authPage");
+
  showLogin();
+
  message("Logged out");
+
 }
 
 async function initialize(){
+
  if(!token)return;
 
  try{
+
   await startApp();
+
  }catch(e){
+
   localStorage.removeItem("royal_token");
+
   token="";
+
   showPage("authPage");
+
   message("Please login again: "+e.message);
+
  }
+
 }
 
 initialize();
+
 </script>
 
 </body>
