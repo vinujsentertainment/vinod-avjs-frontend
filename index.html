@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#11101d">
 <title>VINOD AVJS ENTERTAINMENT</title>
 <meta name="description" content="VINOD AVJS ENTERTAINMENT - Connect, Create, Share and Earn.">
+
 <style>
 :root{--bg:#11101d;--panel:#1c1a2b;--card:#242237;--text:#fff;--muted:#aaa5bd;--accent:#a855f7;--pink:#ec4899;--line:#39354c;--green:#20c982}
 *{box-sizing:border-box}
@@ -14,7 +15,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-seri
 button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0}
 header{position:sticky;top:0;z-index:10;background:#171526;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.logo{font-size:18px;font-weight:800;background:linear-gradient(90deg,#c084fc,#f472b6);color:transparent;background-clip:text}
+.logo{font-size:17px;font-weight:800;background:linear-gradient(90deg,#c084fc,#f472b6);color:transparent;background-clip:text}
 #app{max-width:650px;margin:auto;padding:14px 12px 100px}
 .panel,.post,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:14px}
 h2,h3{margin:5px 0 14px}
@@ -30,7 +31,7 @@ textarea{min-height:90px;resize:vertical}
 .tabs button.active{color:#d8a5ff}
 .hidden{display:none!important}
 .storyrow{display:flex;gap:12px;overflow:auto;padding:10px 0}
-.story{min-width:65px;text-align:center;font-size:12px}
+.story{min-width:65px;text-align:center;font-size:12px;cursor:pointer}
 .circle{width:58px;height:58px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#f97316,#d946ef,#8b5cf6);margin:auto}
 .circle img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--bg)}
 .posthead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
@@ -51,14 +52,11 @@ hr{border:0;border-top:1px solid var(--line);margin:15px 0}
 .green{color:var(--green)}
 #toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#302747;padding:12px 18px;border-radius:10px;z-index:50;display:none;max-width:90%}
 footer{color:var(--muted);text-align:center;font-size:12px;padding:15px}
-footer a{color:#d8a5ff;margin:4px;cursor:pointer}
-.ad-slot{display:flex;justify-content:center;align-items:center;overflow:hidden;margin:14px auto;min-height:60px;max-width:100%}
-.ad-slot iframe{border:0;max-width:100%;background:transparent}
 @media(min-width:700px){#app{padding-top:22px}.tabs{max-width:650px;left:50%;transform:translateX(-50%);border-radius:15px 15px 0 0}}
 </style>
 </head>
-<body>
 
+<body>
 <header>
  <div class="logo">👑 VINOD AVJS ENTERTAINMENT</div>
  <button class="btn2" onclick="showPage('notifications')">🔔</button>
@@ -70,7 +68,7 @@ footer a{color:#d8a5ff;margin:4px;cursor:pointer}
 
 <section id="auth">
  <div class="panel">
-  <h2>👑 Welcome to Royal Entertainment</h2>
+  <h2>👑 Welcome to VINOD AVJS ENTERTAINMENT</h2>
   <p class="muted">Connect • Create • Share • Earn</p>
 
   <div id="loginForm">
@@ -121,7 +119,7 @@ footer a{color:#d8a5ff;margin:4px;cursor:pointer}
   </select>
   <input id="postLocation" placeholder="Location (optional)">
   <button class="btn" onclick="createPost()">Publish Post</button>
-  <p class="muted">Paste a publicly accessible media URL. File uploads require a separate storage service.</p>
+  <p class="muted">Paste a publicly accessible media URL. File uploads need a separate storage service.</p>
  </div>
 </section>
 
@@ -129,6 +127,7 @@ footer a{color:#d8a5ff;margin:4px;cursor:pointer}
  <div class="panel">
   <h2>Create Story</h2>
   <input id="storyMedia" placeholder="Public image/video URL">
+  <input id="storyCaption" placeholder="Story caption (optional)">
   <button class="btn" onclick="createStory()">Publish Story</button>
  </div>
 </section>
@@ -161,31 +160,39 @@ footer a{color:#d8a5ff;margin:4px;cursor:pointer}
  </div>
 </section>
 
+<section id="userProfile" class="hidden">
+ <div class="panel">
+  <button class="btn2" onclick="showPage('explore')">← Back</button>
+  <h2>👤 User Profile</h2>
+  <div id="otherProfile">Loading...</div>
+ </div>
+</section>
+
 <section id="earning" class="hidden">
  <div class="panel">
   <div class="row">
    <h2>💰 Earning Dashboard</h2>
    <button class="btn2" onclick="loadEarning()">↻</button>
   </div>
-  <div class="stat">
-   <small>Available Wallet Balance</small>
-   <strong id="earningBalance">₹0.00</strong>
-  </div>
-  <div class="grid" style="margin-top:10px">
+  <div class="stat"><small>Available Wallet Balance</small><strong id="earningBalance">₹0.00</strong></div>
+  <div class="grid">
    <div class="stat"><small>Verified Earning Credits</small><strong id="earningTransactions">0</strong></div>
    <div class="stat"><small>Referral Count</small><strong id="earningReferrals">0</strong></div>
   </div>
-  <hr>
   <h3>Creator Earnings</h3>
-  <p class="muted">Creator earnings are shown only when a verified earning transaction is credited to your account. Likes, views and uploads alone do not guarantee payment.</p>
-  <div class="stat"><small>Creator Earnings Recorded</small><strong id="creatorCredits">₹0.00</strong></div>
+  <p class="muted">Creator earnings are shown from verified earning transactions. Likes and views alone do not guarantee payment.</p>
+  <div class="stat"><small>Total Recorded Earnings</small><strong id="creatorCredits">₹0.00</strong></div>
+  <div class="grid">
+   <div class="stat"><small>Posts</small><strong id="creatorPosts">0</strong></div>
+   <div class="stat"><small>Followers</small><strong id="creatorFollowers">0</strong></div>
+  </div>
   <hr>
   <h3>Ad Earnings</h3>
-  <p class="muted">Ad revenue is not credited from clicks or views inside this app. Only verified publisher revenue and an approved reward arrangement can be used for wallet credits.</p>
+  <p class="muted">Ad clicks or views inside this app do not automatically credit wallet money. Verified publisher revenue and an approved reward arrangement are required.</p>
   <span class="badge">Ad revenue: Verification required</span>
   <hr>
   <h3>Refer & Earn</h3>
-  <p class="muted">Invite friends using your referral code. Referral rewards will appear only after a reward program is configured and verified.</p>
+  <p class="muted">Referral rewards require a configured and verified reward program.</p>
   <div class="stat"><small>Your Referral Code</small><strong id="earningReferralCode">Loading...</strong></div>
   <button class="btn" onclick="copyReferral()">Copy Referral Code</button>
   <hr>
@@ -201,10 +208,10 @@ footer a{color:#d8a5ff;margin:4px;cursor:pointer}
   <p class="muted">Minimum withdrawal ₹100</p>
   <hr>
   <h3>Request Withdrawal</h3>
-  <input id="withdrawAmount" type="number" min="100" placeholder="Amount in ₹">
+  <input id="withdrawAmount" type="number" min="100" step="0.01" placeholder="Amount in ₹">
   <select id="withdrawMethod" onchange="toggleWithdrawalFields()">
    <option value="UPI">UPI – PhonePe / Google Pay</option>
-   <option value="BANK">Bank Account</option>
+   <option value="Bank">Bank Account</option>
   </select>
   <div id="upiFields">
    <input id="withdrawUpi" placeholder="UPI ID">
@@ -231,13 +238,16 @@ footer a{color:#d8a5ff;margin:4px;cursor:pointer}
   <div class="stat"><small>Your Referral Code</small><strong id="refCode">Loading...</strong></div>
   <button class="btn" onclick="copyReferral()">Copy Referral Code</button>
   <p id="refCount" class="muted"></p>
-  <p class="muted">Referral registration alone does not generate a cash reward. Rewards require a configured and verified reward program.</p>
+  <p class="muted">Registration alone does not generate a cash reward. Rewards require a verified reward program.</p>
  </div>
 </section>
 
 <section id="notifications" class="hidden">
  <div class="panel">
-  <h2>🔔 Notifications</h2>
+  <div class="row">
+   <h2>🔔 Notifications</h2>
+   <button class="btn2" onclick="markAllRead()">Mark all read</button>
+  </div>
   <div id="notificationList">Loading...</div>
  </div>
 </section>
@@ -252,8 +262,8 @@ footer a{color:#d8a5ff;margin:4px;cursor:pointer}
 <section id="messages" class="hidden">
  <div class="panel">
   <h2>💬 Messages</h2>
-  <input id="messageUserId" placeholder="User ID">
-  <button class="btn" onclick="loadMessages()">Load Messages</button>
+  <input id="messageUserId" type="number" placeholder="Other user's ID">
+  <button class="btn" onclick="loadMessages()">Load Conversation</button>
   <div id="messageList"></div>
   <textarea id="messageText" placeholder="Write a message..."></textarea>
   <button class="btn" onclick="sendMessage()">Send Message</button>
@@ -265,19 +275,20 @@ footer a{color:#d8a5ff;margin:4px;cursor:pointer}
   <h2>🛡️ Admin Dashboard</h2>
   <button class="btn" onclick="loadAdmin()">Refresh Dashboard</button>
   <div id="adminData">Admin data loading...</div>
+  <hr>
+  <h3>Withdrawal Requests</h3>
+  <div id="adminWithdrawals"></div>
+  <hr>
+  <h3>Reported Posts</h3>
+  <div id="adminReports"></div>
+  <hr>
   <h3>Credit Verified Earning</h3>
-  <input id="creditUserId" placeholder="User ID">
-  <input id="creditAmount" type="number" min="1" placeholder="Amount ₹">
-  <input id="creditNote" placeholder="Reason / Reference">
+  <input id="creditUserId" type="number" placeholder="User ID">
+  <input id="creditAmount" type="number" min="0.01" step="0.01" placeholder="Amount ₹">
+  <input id="creditNote" placeholder="Reason / Description">
+  <input id="creditReference" placeholder="Unique reference (e.g. MANUAL-001)">
   <button class="btn" onclick="creditEarning()">Credit Earning</button>
   <div id="adminMessage"></div>
- </div>
-</section>
-
-<section id="userProfile" class="hidden">
- <div class="panel">
-  <h2>👤 User Profile</h2>
-  <div id="otherProfile">Loading...</div>
  </div>
 </section>
 
@@ -302,57 +313,42 @@ footer a{color:#d8a5ff;margin:4px;cursor:pointer}
 </section>
 
 <section id="privacy" class="hidden">
- <div class="panel">
-  <h2>Privacy Policy</h2>
-  <p>We use account information to provide app services. Do not share your password or private account details.</p>
- </div>
+ <div class="panel"><h2>Privacy Policy</h2><p>We use account information to provide app services. Do not share your password or private account details.</p></div>
 </section>
-
 <section id="about" class="hidden">
- <div class="panel">
-  <h2>About VINOD AVJS ENTERTAINMENT</h2>
-  <p>A social entertainment platform for sharing posts and connecting with users.</p>
- </div>
+ <div class="panel"><h2>About VINOD AVJS ENTERTAINMENT</h2><p>A social entertainment platform for sharing posts and connecting with users.</p></div>
 </section>
-
 <section id="contact" class="hidden">
- <div class="panel">
-  <h2>Contact Us</h2>
-  <p>For support, contact the app administrator.</p>
- </div>
+ <div class="panel"><h2>Contact Us</h2><p>For support, contact the app administrator.</p></div>
 </section>
-
 <section id="terms" class="hidden">
- <div class="panel">
-  <h2>Terms & Conditions</h2>
-  <p>Users must follow applicable laws and platform rules. Fraudulent activity may lead to account restrictions.</p>
- </div>
+ <div class="panel"><h2>Terms & Conditions</h2><p>Users must follow applicable laws and platform rules. Fraudulent activity may lead to account restrictions.</p></div>
 </section>
 
 </main>
 
 <footer>VINOD AVJS ENTERTAINMENT</footer>
 
-<nav class="tabs">
- <button onclick="showPage('home')">🏠<br><small>Home</small></button>
- <button onclick="showPage('explore')">🔍<br><small>Explore</small></button>
- <button onclick="showPage('create')">➕<br><small>Create</small></button>
- <button onclick="showPage('profile')">👤<br><small>Profile</small></button>
- <button onclick="showPage('more')">☰<br><small>More</small></button>
+<nav class="tabs hidden">
+ <button data-page="home" onclick="showPage('home')">🏠<br><small>Home</small></button>
+ <button data-page="explore" onclick="showPage('explore')">🔍<br><small>Explore</small></button>
+ <button data-page="create" onclick="showPage('create')">➕<br><small>Create</small></button>
+ <button data-page="profile" onclick="showPage('profile')">👤<br><small>Profile</small></button>
+ <button data-page="more" onclick="showPage('more')">☰<br><small>More</small></button>
 </nav>
 
 <script>
 'use strict';
 
-const API = 'https://vinu-js-backend.onrender.com/api';
-
-let token = localStorage.getItem('token') || '';
-let currentUser = null;
+const API='https://vinu-js-backend.onrender.com/api';
+let token=localStorage.getItem('token')||'';
+let currentUser=null;
+let toastTimer=null;
 
 function authHeaders(){
  return {
   'Content-Type':'application/json',
-  ...(token ? {Authorization:'Bearer '+token} : {})
+  ...(token?{Authorization:'Bearer '+token}:{})
  };
 }
 
@@ -361,28 +357,31 @@ async function api(path,options={}){
   ...options,
   headers:{...authHeaders(),...(options.headers||{})}
  });
-
  let data={};
- try{data=await response.json()}catch(_){}
-
+ try{data=await response.json()}catch(e){}
  if(!response.ok){
-  throw new Error(data.message||data.error||'Request failed');
+  throw new Error(data.error||data.message||'Request failed ('+response.status+')');
  }
  return data;
 }
 
 function toast(message){
  const box=document.getElementById('toast');
- if(!box){alert(message);return}
  box.textContent=message;
  box.style.display='block';
- setTimeout(()=>box.style.display='none',2800);
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>box.style.display='none',3000);
 }
 
 function escapeHTML(value){
  return String(value??'').replace(/[&<>"']/g,ch=>({
   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
  }[ch]));
+}
+
+function safeURL(value){
+ const url=String(value||'').trim();
+ return /^https?:\/\//i.test(url)?url:'';
 }
 
 function money(value){
@@ -406,15 +405,19 @@ function setLoggedIn(user){
 }
 
 function showPage(page){
- if(!token && page!=='auth'){
-  document.getElementById('auth').classList.remove('hidden');
+ if(!token){
   document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+  document.getElementById('auth').classList.remove('hidden');
   return;
  }
 
  document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
  const target=document.getElementById(page);
  if(target)target.classList.remove('hidden');
+
+ document.querySelectorAll('.tabs button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.page===page);
+ });
 
  if(page==='home'){loadFeed();loadStories()}
  if(page==='profile')loadProfile();
@@ -423,7 +426,7 @@ function showPage(page){
  if(page==='earning')loadEarning();
  if(page==='notifications')loadNotifications();
  if(page==='saved')loadSaved();
- if(page==='messages')loadMessages();
+ if(page==='messages')loadConversations();
  if(page==='admin')loadAdmin();
 }
 
@@ -431,7 +434,7 @@ async function register(){
  const name=document.getElementById('regName').value.trim();
  const email=document.getElementById('regEmail').value.trim();
  const password=document.getElementById('regPassword').value;
- const referral_code=document.getElementById('regReferral').value.trim();
+ const referralCode=document.getElementById('regReferral').value.trim();
 
  if(!name||!email||!password){toast('Please fill all required fields.');return}
  if(password.length<8){toast('Password must be at least 8 characters.');return}
@@ -439,10 +442,19 @@ async function register(){
  try{
   const data=await api('/register',{
    method:'POST',
-   body:JSON.stringify({name,email,password,referral_code})
+   body:JSON.stringify({name,email,password,referralCode})
   });
-  toast(data.message||'Registration successful. Please login.');
-  toggleAuth(false);
+  if(data.token){
+   token=data.token;
+   localStorage.setItem('token',token);
+   currentUser=data.user||null;
+   setLoggedIn(currentUser);
+   toast('Registration successful.');
+   showPage('home');
+  }else{
+   toast('Registration successful. Please login.');
+   toggleAuth(false);
+  }
  }catch(error){toast(error.message)}
 }
 
@@ -456,13 +468,12 @@ async function login(){
    method:'POST',
    body:JSON.stringify({email,password})
   });
-
-  token=data.token||data.accessToken||'';
-  if(!token)throw new Error('Login response did not contain a token.');
-
+  if(!data.token)throw new Error('Login token missing.');
+  token=data.token;
   localStorage.setItem('token',token);
   currentUser=data.user||null;
   setLoggedIn(currentUser);
+  toast('Login successful.');
   showPage('home');
  }catch(error){toast(error.message)}
 }
@@ -476,59 +487,78 @@ function logout(){
 
 async function checkSession(){
  if(!token)return;
-
  try{
   const data=await api('/me');
-  currentUser=data.user||data;
-  setLoggedIn(currentUser);
+  currentUser=data;
+  setLoggedIn(data);
   showPage('home');
  }catch(error){
   token='';
   localStorage.removeItem('token');
+  document.getElementById('auth').classList.remove('hidden');
+  document.querySelector('.tabs').classList.add('hidden');
+  toast('Session expired. Please login again.');
  }
+}
+
+function renderMedia(post){
+ const url=safeURL(post.image_url);
+ if(!url)return '';
+ if(post.media_type==='video'||post.media_type==='reel'){
+  return `<video class="media" controls playsinline preload="metadata" src="${escapeHTML(url)}"></video>`;
+ }
+ return `<img class="media" src="${escapeHTML(url)}" alt="Post media" loading="lazy">`;
+}
+
+function renderPost(post){
+ const id=Number(post.id);
+ const avatar=safeURL(post.avatar);
+ return `
+ <div class="panel">
+  <div class="posthead">
+   <img class="avatar" src="${escapeHTML(avatar||'https://placehold.co/80x80')}" alt="">
+   <div>
+    <strong class="link" onclick="openUserProfile(${Number(post.user_id)})">${escapeHTML(post.name||post.username||'User')}</strong>
+    <br><small>@${escapeHTML(post.username||'user')}</small>
+   </div>
+  </div>
+  <p class="posttext">${escapeHTML(post.content||'')}</p>
+  ${renderMedia(post)}
+  ${post.location?`<small>📍 ${escapeHTML(post.location)}</small>`:''}
+  <div class="row"><small>❤️ ${Number(post.likes||0)} Likes · 💬 ${Number(post.comments||0)} Comments</small></div>
+  <div class="actions">
+   <button class="btn2" onclick="likePost(${id})">${post.liked?'❤️ Liked':'🤍 Like'}</button>
+   <button class="btn2" onclick="viewComments(${id})">💬 Comments</button>
+   <button class="btn2" onclick="savePost(${id})">🔖 Save</button>
+   ${Number(post.user_id)===Number(currentUser?.id)?`<button class="btn-danger" onclick="deletePost(${id})">Delete</button>`:''}
+   <button class="btn2" onclick="reportPost(${id})">Report</button>
+  </div>
+  <div id="comments-${id}"></div>
+ </div>`;
 }
 
 async function loadFeed(){
  const box=document.getElementById('feed');
  if(!box)return;
  box.textContent='Loading posts...';
-
  try{
   const data=await api('/posts');
-  const posts=Array.isArray(data)?data:(data.posts||[]);
-  if(!posts.length){box.innerHTML='<div class="empty">No posts yet. Create the first post!</div>';return}
-
-  box.innerHTML=posts.map(post=>`
-   <div class="panel">
-    <div class="posthead">
-     <strong>${escapeHTML(post.name||post.username||'User')}</strong>
-    </div>
-    <p class="posttext">${escapeHTML(post.content||post.caption||'')}</p>
-    ${post.media_url?`<img src="${escapeHTML(post.media_url)}" class="media" alt="Post media">`:''}
-    <div class="actions">
-     <button class="btn2" onclick="likePost('${escapeHTML(post.id)}')">❤️ Like</button>
-     <button class="btn2" onclick="viewComments('${escapeHTML(post.id)}')">💬 Comments</button>
-     <button class="btn2" onclick="savePost('${escapeHTML(post.id)}')">🔖 Save</button>
-    </div>
-    <div id="comments-${escapeHTML(post.id)}"></div>
-   </div>
-  `).join('');
+  const posts=Array.isArray(data)?data:[];
+  box.innerHTML=posts.length?posts.map(renderPost).join(''):'<div class="empty">No posts yet. Create the first post!</div>';
  }catch(error){box.textContent=error.message}
 }
 
 async function createPost(){
  const content=document.getElementById('postContent').value.trim();
- const media_url=document.getElementById('postMedia').value.trim();
- const type=document.getElementById('postType').value;
+ const image_url=document.getElementById('postMedia').value.trim();
+ const media_type=document.getElementById('postType').value;
  const location=document.getElementById('postLocation').value.trim();
 
- if(!content&&!media_url){toast('Write something or add a media URL.');return}
+ if(!content&&!image_url){toast('Write something or add a media URL.');return}
+ if(image_url&&!safeURL(image_url)){toast('Media URL must start with http:// or https://');return}
 
  try{
-  await api('/posts',{
-   method:'POST',
-   body:JSON.stringify({content,media_url,type,location})
-  });
+  await api('/posts',{method:'POST',body:JSON.stringify({content,image_url,media_type,location})});
   document.getElementById('postContent').value='';
   document.getElementById('postMedia').value='';
   document.getElementById('postLocation').value='';
@@ -537,38 +567,54 @@ async function createPost(){
  }catch(error){toast(error.message)}
 }
 
-async function likePost(postId){
+async function likePost(id){
  try{
-  await api(`/posts/${encodeURIComponent(postId)}/like`,{method:'POST',body:JSON.stringify({})});
+  await api(`/posts/${id}/like`,{method:'POST',body:'{}'});
   loadFeed();
  }catch(error){toast(error.message)}
 }
 
-async function savePost(postId){
+async function savePost(id){
  try{
-  await api(`/posts/${encodeURIComponent(postId)}/save`,{method:'POST',body:JSON.stringify({})});
-  toast('Post saved.');
+  const data=await api(`/posts/${id}/save`,{method:'POST',body:'{}'});
+  toast(data.saved?'Post saved.':'Post removed from saved.');
+ }catch(error){toast(error.message)}
+}
+
+async function deletePost(id){
+ if(!confirm('Delete this post?'))return;
+ try{
+  await api(`/posts/${id}`,{method:'DELETE'});
+  toast('Post deleted.');
+  loadFeed();
+ }catch(error){toast(error.message)}
+}
+
+async function reportPost(id){
+ const reason=prompt('Why are you reporting this post?');
+ if(!reason||!reason.trim())return;
+ try{
+  await api(`/posts/${id}/report`,{method:'POST',body:JSON.stringify({reason})});
+  toast('Report submitted.');
  }catch(error){toast(error.message)}
 }
 
 async function viewComments(postId){
  const box=document.getElementById('comments-'+postId);
  if(!box)return;
-
  box.innerHTML=`
-  <textarea id="commentText-${escapeHTML(postId)}" placeholder="Write a comment"></textarea>
-  <button class="btn" onclick="addComment('${escapeHTML(postId)}')">Send Comment</button>
-  <div id="commentList-${escapeHTML(postId)}"></div>
- `;
-
+  <textarea id="commentText-${postId}" placeholder="Write a comment"></textarea>
+  <button class="btn" onclick="addComment(${postId})">Send Comment</button>
+  <div id="commentList-${postId}">Loading comments...</div>`;
  try{
-  const data=await api(`/posts/${encodeURIComponent(postId)}/comments`);
-  const comments=Array.isArray(data)?data:(data.comments||[]);
+  const data=await api(`/posts/${postId}/comments`);
   const list=document.getElementById('commentList-'+postId);
-  list.innerHTML=comments.map(comment=>`
-   <p><strong>${escapeHTML(comment.name||comment.username||'User')}</strong>:
-   ${escapeHTML(comment.content||'')}</p>
-  `).join('');
+  list.innerHTML=data.length?data.map(c=>`
+   <div class="stat">
+    <strong>${escapeHTML(c.name||c.username||'User')}</strong>
+    <p>${escapeHTML(c.content||'')}</p>
+    ${Number(c.user_id)===Number(currentUser?.id)?`<button class="btn-danger" onclick="deleteComment(${Number(c.id)},${postId})">Delete</button>`:''}
+   </div>`).join(''):'No comments yet.';
  }catch(error){
   const list=document.getElementById('commentList-'+postId);
   if(list)list.textContent=error.message;
@@ -576,48 +622,54 @@ async function viewComments(postId){
 }
 
 async function addComment(postId){
- const content=document.getElementById('commentText-'+postId)?.value.trim();
+ const input=document.getElementById('commentText-'+postId);
+ const content=input?.value.trim();
  if(!content){toast('Write a comment first.');return}
-
  try{
-  await api(`/posts/${encodeURIComponent(postId)}/comments`,{
-   method:'POST',body:JSON.stringify({content})
-  });
+  await api(`/posts/${postId}/comments`,{method:'POST',body:JSON.stringify({content})});
+  toast('Comment added.');
+  viewComments(postId);
+ }catch(error){toast(error.message)}
+}
+
+async function deleteComment(id,postId){
+ if(!confirm('Delete this comment?'))return;
+ try{
+  await api(`/comments/${id}`,{method:'DELETE'});
   viewComments(postId);
  }catch(error){toast(error.message)}
 }
 
 async function loadProfile(){
  const box=document.getElementById('profileInfo');
- if(!box)return;
  box.textContent='Loading profile...';
-
  try{
-  const data=await api('/profile');
-  const user=data.user||data;
+  const user=await api('/me');
   currentUser=user;
-
+  const avatar=safeURL(user.avatar);
   box.innerHTML=`
-   <h3>${escapeHTML(user.name||user.username||'My Profile')}</h3>
-   <p>${escapeHTML(user.email||'')}</p>
-   <p>User ID: ${escapeHTML(user.id||'')}</p>
+   ${avatar?`<img class="avatar" style="width:80px;height:80px" src="${escapeHTML(avatar)}">`:''}
+   <h3>${escapeHTML(user.name)}</h3>
+   <p>${escapeHTML(user.email)}</p>
+   <p>User ID: ${Number(user.id)}</p>
+   <p>@${escapeHTML(user.username||'')}</p>
    <p>${escapeHTML(user.bio||'')}</p>
+   <p>Balance: ${money(user.balance)}</p>
+   ${user.website?`<p><a class="link" href="${escapeHTML(safeURL(user.website))}" target="_blank" rel="noopener">Website</a></p>`:''}
   `;
-
   document.getElementById('editName').value=user.name||'';
   document.getElementById('editUsername').value=user.username||'';
   document.getElementById('editBio').value=user.bio||'';
-  document.getElementById('editAvatar').value=user.avatar_url||user.avatar||'';
+  document.getElementById('editAvatar').value=user.avatar||'';
   document.getElementById('editWebsite').value=user.website||'';
   document.getElementById('privateAccount').checked=!!user.is_private;
 
-  const postsData=await api('/posts');
-  const posts=Array.isArray(postsData)?postsData:(postsData.posts||[]);
-  const mine=posts.filter(p=>String(p.user_id)===String(user.id));
-  document.getElementById('myPosts').innerHTML=mine.length?mine.map(p=>`
-   <div class="stat"><p>${escapeHTML(p.content||'')}</p>
-   ${p.media_url?`<img class="post-image" src="${escapeHTML(p.media_url)}" alt="My post">`:''}</div>
-  `).join(''):'No posts yet.';
+  const posts=await api(`/users/${user.id}/posts`);
+  document.getElementById('myPosts').innerHTML=posts.length?posts.map(p=>`
+   <div class="stat">
+    <p>${escapeHTML(p.content||'')}</p>
+    ${renderMedia(p)}
+   </div>`).join(''):'No posts yet.';
  }catch(error){box.textContent=error.message}
 }
 
@@ -625,79 +677,106 @@ async function updateProfile(){
  const name=document.getElementById('editName').value.trim();
  const username=document.getElementById('editUsername').value.trim();
  const bio=document.getElementById('editBio').value.trim();
- const avatar_url=document.getElementById('editAvatar').value.trim();
+ const avatar=document.getElementById('editAvatar').value.trim();
  const website=document.getElementById('editWebsite').value.trim();
  const is_private=document.getElementById('privateAccount').checked;
 
+ if(avatar&&!safeURL(avatar)){toast('Avatar URL must start with http:// or https://');return}
+
  try{
-  await api('/profile',{
-   method:'PUT',
-   body:JSON.stringify({name,username,bio,avatar_url,website,is_private})
-  });
+  await api('/me',{method:'PATCH',body:JSON.stringify({name,username,bio,avatar,website,is_private})});
   toast('Profile updated.');
   loadProfile();
  }catch(error){toast(error.message)}
 }
 
+async function openUserProfile(id){
+ if(!id)return;
+ showPage('userProfile');
+ const box=document.getElementById('otherProfile');
+ box.textContent='Loading profile...';
+ try{
+  const user=await api(`/users/${id}`);
+  let html=`
+   <h3>${escapeHTML(user.name)}</h3>
+   <p>@${escapeHTML(user.username||'')}</p>
+   <p>${escapeHTML(user.bio||'')}</p>
+   <p>Posts: ${Number(user.posts_count||0)} · Followers: ${Number(user.followers_count||0)} · Following: ${Number(user.following_count||0)}</p>
+   <button class="btn" onclick="followUser(${Number(id)})">${user.is_following?'Unfollow':'Follow'}</button>
+   <button class="btn2" onclick="startMessage(${Number(id)})">Message</button>
+  `;
+  if(user.can_view_posts){
+   const posts=await api(`/users/${id}/posts`);
+   html+=posts.length?posts.map(p=>`<div class="stat"><p>${escapeHTML(p.content||'')}</p>${renderMedia(p)}</div>`).join(''):'<p>No posts yet.</p>';
+  }else{
+   html+='<p class="muted">This is a private account. Follow to view posts.</p>';
+  }
+  box.innerHTML=html;
+ }catch(error){box.textContent=error.message}
+}
+
+async function followUser(id){
+ try{
+  const data=await api(`/users/${id}/follow`,{method:'POST',body:'{}'});
+  toast(data.following?'Now following.':'Unfollowed.');
+  openUserProfile(id);
+ }catch(error){toast(error.message)}
+}
+
+function startMessage(id){
+ document.getElementById('messageUserId').value=id;
+ showPage('messages');
+ loadMessages();
+}
+
 async function loadWallet(){
  try{
   const data=await api('/wallet');
-  const wallet=data.wallet||data;
-  const balance=wallet.balance??data.balance??0;
-  document.getElementById('balance').textContent=money(balance);
-  document.getElementById('earningBalance').textContent=money(balance);
-
-  const transactions=data.transactions||[];
-  document.getElementById('transactions').innerHTML=transactions.length?transactions.map(tx=>`
+  document.getElementById('balance').textContent=money(data.balance);
+  document.getElementById('transactions').innerHTML=data.transactions.length?data.transactions.map(tx=>`
    <div class="stat">
-    <strong>${escapeHTML(tx.type||'Transaction')} — ${money(tx.amount)}</strong>
-    <small>${escapeHTML(tx.status||'')}</small>
-   </div>
-  `).join(''):'No transactions yet.';
+    <strong>${escapeHTML(tx.type)} · ${money(tx.amount)}</strong>
+    <p>${escapeHTML(tx.description||'')}</p>
+    <small>${escapeHTML(tx.reference||'')} · ${escapeHTML(tx.created_at||'')}</small>
+   </div>`).join(''):'No transactions yet.';
 
-  const withdrawals=data.withdrawals||[];
+  const withdrawals=await api('/withdrawals');
   document.getElementById('withdrawHistory').innerHTML=withdrawals.length?withdrawals.map(w=>`
    <div class="stat">
-    <strong>${money(w.amount)}</strong>
-    <small>${escapeHTML(w.status||'Pending')}</small>
-   </div>
-  `).join(''):'No withdrawal requests.';
- }catch(error){
-  document.getElementById('transactions').textContent=error.message;
- }
+    <strong>${money(w.amount)} · ${escapeHTML(w.method)}</strong>
+    <p>Status: ${escapeHTML(w.status)}</p>
+    <small>${escapeHTML(w.created_at||'')}</small>
+   </div>`).join(''):'No withdrawal requests.';
+ }catch(error){document.getElementById('transactions').textContent=error.message}
 }
 
 function toggleWithdrawalFields(){
  const method=document.getElementById('withdrawMethod').value;
  document.getElementById('upiFields').classList.toggle('hidden',method!=='UPI');
- document.getElementById('bankFields').classList.toggle('hidden',method!=='BANK');
+ document.getElementById('bankFields').classList.toggle('hidden',method!=='Bank');
 }
 
 async function requestWithdrawal(){
  const amount=Number(document.getElementById('withdrawAmount').value);
  const method=document.getElementById('withdrawMethod').value;
-
  if(!Number.isFinite(amount)||amount<100){toast('Minimum withdrawal is ₹100.');return}
 
- const body={amount,method};
-
+ let account_details='';
  if(method==='UPI'){
-  const upi_id=document.getElementById('withdrawUpi').value.trim();
-  if(!upi_id){toast('Enter your UPI ID.');return}
-  body.upi_id=upi_id;
+  account_details=document.getElementById('withdrawUpi').value.trim();
+  if(!account_details){toast('Enter your UPI ID.');return}
  }else{
-  const account_name=document.getElementById('bankName').value.trim();
-  const account_number=document.getElementById('bankAccount').value.trim();
+  const name=document.getElementById('bankName').value.trim();
+  const account=document.getElementById('bankAccount').value.trim();
   const ifsc=document.getElementById('bankIfsc').value.trim();
-  if(!account_name||!account_number||!ifsc){toast('Enter all bank details.');return}
-  body.account_name=account_name;
-  body.account_number=account_number;
-  body.ifsc=ifsc;
+  if(!name||!account||!ifsc){toast('Enter all bank details.');return}
+  account_details=`Account holder: ${name}; Account number: ${account}; IFSC: ${ifsc}`;
  }
 
  try{
-  const result=await api('/withdraw',{method:'POST',body:JSON.stringify(body)});
-  toast(result.message||'Withdrawal request submitted.');
+  const data=await api('/withdraw',{method:'POST',body:JSON.stringify({amount,method,account_details})});
+  toast(data.message||'Withdrawal request submitted.');
+  document.getElementById('withdrawAmount').value='';
   loadWallet();
  }catch(error){toast(error.message)}
 }
@@ -705,9 +784,8 @@ async function requestWithdrawal(){
 async function loadReferral(){
  try{
   const data=await api('/referrals');
-  const code=data.referral_code||data.code||'Not available';
-  const count=Number(data.total_referrals||data.count||0);
-
+  const code=data.referral_code||'Not available';
+  const count=Number(data.referrals||0);
   document.getElementById('refCode').textContent=code;
   document.getElementById('earningReferralCode').textContent=code;
   document.getElementById('refCount').textContent='Total referrals: '+count;
@@ -722,63 +800,72 @@ async function loadReferral(){
 async function copyReferral(){
  const code=document.getElementById('refCode').textContent.trim();
  if(!code||code==='Loading...'||code==='Unavailable'||code==='Not available'){
-  toast('Referral code is not available.');
-  return;
+  toast('Referral code is not available.');return;
  }
  try{
   await navigator.clipboard.writeText(code);
   toast('Referral code copied.');
- }catch(error){toast('Copy is not supported on this device.')}
+ }catch(error){
+  const temp=document.createElement('textarea');
+  temp.value=code;document.body.appendChild(temp);
+  temp.select();
+  document.execCommand('copy');
+  temp.remove();
+  toast('Referral code copied.');
+ }
 }
 
 async function loadEarning(){
  try{
-  const data=await api('/wallet');
-  const wallet=data.wallet||data;
-  document.getElementById('earningBalance').textContent=money(wallet.balance??data.balance??0);
+  const [wallet,dashboard]=await Promise.all([
+   api('/wallet'),
+   api('/creator/dashboard')
+  ]);
+  document.getElementById('earningBalance').textContent=money(wallet.balance);
+  document.getElementById('creatorCredits').textContent=money(dashboard.total_earnings);
+  document.getElementById('creatorPosts').textContent=dashboard.posts||0;
+  document.getElementById('creatorFollowers').textContent=dashboard.followers||0;
 
-  const transactions=data.transactions||[];
-  const credits=transactions.filter(tx=>
-   String(tx.type||'').toLowerCase()==='earning'&&Number(tx.amount)>0
-  );
-  const total=credits.reduce((sum,tx)=>sum+Number(tx.amount||0),0);
-
+  const credits=wallet.transactions.filter(tx=>tx.type==='earning'&&Number(tx.amount)>0);
   document.getElementById('earningTransactions').textContent=credits.length;
-  document.getElementById('creatorCredits').textContent=money(total);
-
-  document.getElementById('earningRecent').innerHTML=credits.length?credits.slice(0,5).map(tx=>`
-   <div class="stat"><strong>${money(tx.amount)}</strong><small>${escapeHTML(tx.created_at||'Verified earning')}</small></div>
-  `).join(''):'<p class="muted">No verified earning credits found.</p>';
+  document.getElementById('earningRecent').innerHTML=credits.length?credits.map(tx=>`
+   <div class="stat"><strong>${money(tx.amount)}</strong><small>${escapeHTML(tx.description||'Verified earning')} · ${escapeHTML(tx.created_at||'')}</small></div>
+  `).join(''):'<p class="muted">No recent verified earning credits.</p>';
 
   loadReferral();
- }catch(error){
-  document.getElementById('earningRecent').textContent=error.message;
- }
+ }catch(error){document.getElementById('earningRecent').textContent=error.message}
 }
 
 async function loadNotifications(){
  const box=document.getElementById('notificationList');
  box.textContent='Loading notifications...';
  try{
-  const data=await api('/notifications');
-  const items=Array.isArray(data)?data:(data.notifications||[]);
+  const items=await api('/notifications');
   box.innerHTML=items.length?items.map(item=>`
-   <div class="stat"><p>${escapeHTML(item.message||item.content||'')}</p>
-   <small>${escapeHTML(item.created_at||'')}</small></div>
-  `).join(''):'No notifications.';
+   <div class="stat">
+    <p>${escapeHTML(item.message||'')}</p>
+    <small>${escapeHTML(item.actor_name||'')} · ${escapeHTML(item.created_at||'')}</small>
+    ${!item.is_read?`<button class="btn2" onclick="markRead(${Number(item.id)})">Mark read</button>`:'<span class="badge">Read</span>'}
+   </div>`).join(''):'No notifications.';
  }catch(error){box.textContent=error.message}
+}
+
+async function markRead(id){
+ try{await api(`/notifications/${id}/read`,{method:'PATCH',body:'{}'});loadNotifications()}
+ catch(error){toast(error.message)}
+}
+
+async function markAllRead(){
+ try{await api('/notifications/read-all',{method:'PATCH',body:'{}'});loadNotifications()}
+ catch(error){toast(error.message)}
 }
 
 async function loadSaved(){
  const box=document.getElementById('savedPosts');
  box.textContent='Loading saved posts...';
  try{
-  const data=await api('/saved');
-  const posts=Array.isArray(data)?data:(data.posts||[]);
-  box.innerHTML=posts.length?posts.map(post=>`
-   <div class="panel"><p>${escapeHTML(post.content||post.caption||'')}</p>
-   ${post.media_url?`<img src="${escapeHTML(post.media_url)}" class="post-image" alt="Saved post">`:''}</div>
-  `).join(''):'No saved posts.';
+  const posts=await api('/saved');
+  box.innerHTML=posts.length?posts.map(renderPost).join(''):'No saved posts.';
  }catch(error){box.textContent=error.message}
 }
 
@@ -787,40 +874,51 @@ async function searchUsers(){
  const box=document.getElementById('searchResults');
  if(!query){box.textContent='Enter a name to search.';return}
  box.textContent='Searching...';
-
  try{
-  const data=await api(`/users/search?q=${encodeURIComponent(query)}`);
-  const users=Array.isArray(data)?data:(data.users||[]);
+  const users=await api(`/users/search?q=${encodeURIComponent(query)}`);
   box.innerHTML=users.length?users.map(user=>`
    <div class="stat">
-    <strong>${escapeHTML(user.name||user.username||'User')}</strong>
-    <small>${escapeHTML(user.id||'')}</small>
-    <button class="btn2" onclick="followUser('${escapeHTML(user.id)}')">Follow</button>
-   </div>
-  `).join(''):'No users found.';
+    <strong class="link" onclick="openUserProfile(${Number(user.id)})">${escapeHTML(user.name)}</strong>
+    <p>@${escapeHTML(user.username||'')}</p>
+    <small>User ID: ${Number(user.id)}</small>
+    <button class="btn2" onclick="openUserProfile(${Number(user.id)})">View Profile</button>
+   </div>`).join(''):'No users found.';
  }catch(error){box.textContent=error.message}
 }
 
-async function followUser(userId){
+async function loadConversations(){
+ const box=document.getElementById('messageList');
  try{
-  await api(`/users/${encodeURIComponent(userId)}/follow`,{method:'POST',body:JSON.stringify({})});
-  toast('Follow request completed.');
- }catch(error){toast(error.message)}
+  const items=await api('/conversations');
+  if(!items.length){box.innerHTML='<p class="muted">No conversations yet. Enter a user ID to start messaging.</p>';return}
+  box.innerHTML='<h3>Recent Conversations</h3>'+items.map(item=>`
+   <div class="stat">
+    <strong>${escapeHTML(item.name||item.username||'User')}</strong>
+    <p>${escapeHTML(item.last_message||'')}</p>
+    <button class="btn2" onclick="openConversation(${Number(item.id)})">Open Chat</button>
+   </div>`).join('');
+ }catch(error){box.textContent=error.message}
+}
+
+function openConversation(id){
+ document.getElementById('messageUserId').value=id;
+ loadMessages();
 }
 
 async function loadMessages(){
  const box=document.getElementById('messageList');
  const userId=document.getElementById('messageUserId').value.trim();
- if(!userId){box.textContent='Enter a user ID to load messages.';return}
+ if(!userId){loadConversations();return}
  box.textContent='Loading messages...';
-
  try{
-  const data=await api(`/messages/${encodeURIComponent(userId)}`);
-  const messages=Array.isArray(data)?data:(data.messages||[]);
-  box.innerHTML=messages.length?messages.map(message=>`
-   <div class="stat"><p>${escapeHTML(message.content||message.message||'')}</p>
-   <small>${escapeHTML(message.created_at||'')}</small></div>
-  `).join(''):'No messages.';
+  const messages=await api(`/messages/${encodeURIComponent(userId)}`);
+  box.innerHTML=messages.length?messages.map(m=>`
+   <div class="stat" style="text-align:left">
+    <strong>${Number(m.sender_id)===Number(currentUser?.id)?'You':escapeHTML(m.sender_name||'User')}</strong>
+    <p>${escapeHTML(m.content||'')}</p>
+    <small>${escapeHTML(m.created_at||'')}</small>
+   </div>`).join(''):'No messages yet.';
+  box.scrollTop=box.scrollHeight;
  }catch(error){box.textContent=error.message}
 }
 
@@ -828,7 +926,6 @@ async function sendMessage(){
  const receiver_id=document.getElementById('messageUserId').value.trim();
  const content=document.getElementById('messageText').value.trim();
  if(!receiver_id||!content){toast('Enter user ID and message.');return}
-
  try{
   await api('/messages',{method:'POST',body:JSON.stringify({receiver_id,content})});
   document.getElementById('messageText').value='';
@@ -842,65 +939,124 @@ async function loadAdmin(){
  box.textContent='Loading admin dashboard...';
  try{
   const data=await api('/admin/dashboard');
-  box.innerHTML='<h3>Admin Dashboard</h3><pre>'+escapeHTML(JSON.stringify(data,null,2))+'</pre>';
+  box.innerHTML=`
+   <div class="grid">
+    <div class="stat"><small>Users</small><strong>${Number(data.users||0)}</strong></div>
+    <div class="stat"><small>Posts</small><strong>${Number(data.posts||0)}</strong></div>
+    <div class="stat"><small>Comments</small><strong>${Number(data.comments||0)}</strong></div>
+    <div class="stat"><small>Wallet Balance</small><strong>${money(data.wallet_balance)}</strong></div>
+    <div class="stat"><small>Pending Withdrawals</small><strong>${Number(data.pending_withdrawals||0)}</strong></div>
+    <div class="stat"><small>Reports</small><strong>${Number(data.reports||0)}</strong></div>
+   </div>`;
+  loadAdminWithdrawals();
+  loadAdminReports();
+ }catch(error){box.textContent=error.message}
+}
+
+async function loadAdminWithdrawals(){
+ const box=document.getElementById('adminWithdrawals');
+ try{
+  const items=await api('/admin/withdrawals');
+  box.innerHTML=items.length?items.map(w=>`
+   <div class="stat" style="text-align:left">
+    <strong>Withdrawal #${Number(w.id)} · ${money(w.amount)}</strong>
+    <p>${escapeHTML(w.name)} · ${escapeHTML(w.email)}</p>
+    <p>${escapeHTML(w.method)} · ${escapeHTML(w.status)}</p>
+    <small>Payment details: ${escapeHTML(w.account_details)}</small>
+    <div class="actions">
+     ${w.status==='Pending'?`<button class="btn2" onclick="updateWithdrawal(${Number(w.id)},'Approved')">Approve</button>`:''}
+     ${w.status==='Approved'?`<button class="btn" onclick="updateWithdrawal(${Number(w.id)},'Paid')">Mark Paid</button>`:''}
+     ${!['Paid','Rejected'].includes(w.status)?`<button class="btn-danger" onclick="updateWithdrawal(${Number(w.id)},'Rejected')">Reject</button>`:''}
+    </div>
+   </div>`).join(''):'No withdrawal requests.';
+ }catch(error){box.textContent=error.message}
+}
+
+async function updateWithdrawal(id,status){
+ if(!confirm(`Set withdrawal #${id} to ${status}?`))return;
+ try{
+  await api(`/admin/withdrawals/${id}`,{method:'PATCH',body:JSON.stringify({status})});
+  toast('Withdrawal updated.');
+  loadAdmin();
+ }catch(error){toast(error.message)}
+}
+
+async function loadAdminReports(){
+ const box=document.getElementById('adminReports');
+ try{
+  const items=await api('/admin/reports');
+  box.innerHTML=items.length?items.map(r=>`
+   <div class="stat">
+    <strong>Report #${Number(r.id)} · Post #${Number(r.post_id)}</strong>
+    <p>${escapeHTML(r.reason)}</p>
+    <small>Reported by ${escapeHTML(r.reporter_name||'User')}</small>
+   </div>`).join(''):'No reports.';
  }catch(error){box.textContent=error.message}
 }
 
 async function creditEarning(){
  const user_id=document.getElementById('creditUserId').value.trim();
  const amount=Number(document.getElementById('creditAmount').value);
- const note=document.getElementById('creditNote').value.trim();
+ const description=document.getElementById('creditNote').value.trim();
+ const reference=document.getElementById('creditReference').value.trim();
 
- if(!user_id||!Number.isFinite(amount)||amount<=0||!note){
-  showMessage('adminMessage','Enter user ID, valid amount and reason.');
+ if(!user_id||!Number.isFinite(amount)||amount<=0||!description||!reference){
+  showMessage('adminMessage','Enter User ID, valid amount, description and unique reference.');
   return;
  }
-
- if(!confirm(`Credit ${money(amount)} to this user? Only do this after verifying the earning.`))return;
-
+ if(!confirm(`Credit ${money(amount)} to user ${user_id}? Verify the earning first.`))return;
  try{
   const data=await api('/admin/credit',{
    method:'POST',
-   body:JSON.stringify({user_id,amount,note})
+   body:JSON.stringify({user_id,amount,description,reference})
   });
-  showMessage('adminMessage',data.message||'Credit completed.');
+  showMessage('adminMessage',data.message||'Verified earning credited.');
+  toast('Earning credited.');
   loadAdmin();
  }catch(error){showMessage('adminMessage',error.message)}
 }
 
 async function loadStories(){
  const box=document.getElementById('stories');
- if(!box)return;
  try{
-  const data=await api('/stories');
-  const stories=Array.isArray(data)?data:(data.stories||[]);
+  const stories=await api('/stories');
   box.innerHTML=stories.length?stories.map(story=>`
-   <div class="story">
+   <div class="story" onclick="viewStory(${Number(story.id)},'${escapeHTML(story.media_url)}','${escapeHTML(story.caption||'')}')">
     <div class="circle">
-     <img src="${escapeHTML(story.media_url||story.avatar_url||'https://placehold.co/100x100')}" alt="Story">
+     <img src="${escapeHTML(safeURL(story.avatar)||'https://placehold.co/100x100')}" alt="">
     </div>
-    <small>${escapeHTML(story.name||'User')}</small>
-   </div>
-  `).join(''):'<span class="muted">No stories yet.</span>';
- }catch(error){box.textContent='Stories unavailable.'}
+    <small>${escapeHTML(story.name||story.username||'User')}</small>
+   </div>`).join(''):'<span class="muted">No stories yet.</span>';
+ }catch(error){box.textContent='Stories unavailable: '+error.message}
+}
+
+async function viewStory(id,url,caption){
+ try{
+  await api(`/stories/${id}/view`,{method:'POST',body:'{}'});
+  const safe=safeURL(url);
+  if(!safe){toast('Invalid story URL');return}
+  const w=window.open(safe,'_blank','noopener');
+  if(!w)toast(caption||'Story opened in new tab.');
+ }catch(error){toast(error.message)}
 }
 
 async function createStory(){
  const media_url=document.getElementById('storyMedia').value.trim();
- if(!media_url){toast('Enter a story media URL.');return}
+ const caption=document.getElementById('storyCaption').value.trim();
+ if(!safeURL(media_url)){toast('Enter a valid public HTTP/HTTPS URL.');return}
  try{
-  await api('/stories',{method:'POST',body:JSON.stringify({media_url})});
+  await api('/stories',{method:'POST',body:JSON.stringify({media_url,caption})});
+  document.getElementById('storyMedia').value='';
+  document.getElementById('storyCaption').value='';
   toast('Story published.');
   showPage('home');
  }catch(error){toast(error.message)}
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
- document.querySelector('.tabs').classList.add('hidden');
  toggleWithdrawalFields();
  if(token)checkSession();
 });
 </script>
-
 </body>
 </html>
